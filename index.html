@@ -26,8 +26,8 @@
         :root {
             --bg-canvas: #0a0a0b;
             --bg-surface: #121214;
-            --bg-surface-hover: #161619;
-            --bg-elevated: #18181b;
+            --bg-surface-hover: #17171a;
+            --bg-elevated: #19191d;
             --border-hairline: #232327;
             --border-subtle: rgba(242, 239, 233, 0.16);
             --text-primary: #f2efe9;
@@ -104,6 +104,19 @@
             transform: scale(0.98);
         }
 
+        button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        code {
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -175,7 +188,6 @@
             letter-spacing: 0.04em;
         }
 
-        /* Navegación segmentada en escritorio */
         .desktop-nav {
             display: inline-flex;
             align-items: center;
@@ -236,6 +248,7 @@
             border-top-color: var(--accent);
             animation: spin 0.75s linear infinite;
             flex-shrink: 0;
+            display: inline-block;
         }
 
         .icon-btn {
@@ -302,7 +315,7 @@
         }
 
         /* =====================================================================
-           BARRA SUTIL DE AVISO
+           BARRA SUTIL DE AVISO Y BARRA SELECTORA DE DÍAS
            ===================================================================== */
         .subtle-bar {
             border-bottom: 1px solid var(--border-hairline);
@@ -331,32 +344,96 @@
             opacity: 0.8;
         }
 
+        .date-bar {
+            border-bottom: 1px solid var(--border-hairline);
+            background: rgba(10, 10, 11, 0.72);
+        }
+
+        .date-strip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 10px 0;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .date-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .date-pill {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: var(--radius-pill);
+            background: transparent;
+            border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
+        }
+
+        .date-pill:hover {
+            color: var(--text-primary);
+            background: var(--bg-surface);
+            border-color: var(--border-subtle);
+        }
+
+        .date-pill.active {
+            background: var(--accent-soft);
+            border-color: rgba(217, 161, 74, 0.5);
+            color: var(--accent);
+        }
+
+        .date-pill-day {
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .date-pill-num {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.72rem;
+            opacity: 0.8;
+        }
+
+        .date-pill.active .date-pill-num {
+            opacity: 1;
+        }
+
         /* =====================================================================
-           BOTONES Y CONTROLES EDITORIALES
+           CONTENEDOR PRINCIPAL Y BOTONES EDITORIALES
            ===================================================================== */
+        .main-content {
+            flex: 1;
+            padding-top: 22px;
+            padding-bottom: 64px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
         .btn-primary {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 7px;
-            padding: 8px 16px;
+            padding: 9px 18px;
             border-radius: var(--radius-pill);
             background: var(--text-primary);
             color: var(--bg-canvas);
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            transition: opacity var(--transition), transform var(--transition);
             white-space: nowrap;
+            transition: opacity var(--transition), background var(--transition);
         }
 
         .btn-primary:hover {
             opacity: 0.9;
-        }
-
-        .btn-primary:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-            transform: none;
         }
 
         .btn-ghost {
@@ -369,20 +446,15 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             color: var(--text-primary);
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 500;
-            transition: background var(--transition), border-color var(--transition);
             white-space: nowrap;
+            transition: background var(--transition), border-color var(--transition);
         }
 
         .btn-ghost:hover {
             background: var(--bg-surface-hover);
             border-color: var(--border-subtle);
-        }
-
-        .btn-ghost:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
         }
 
         .btn-text {
@@ -392,67 +464,23 @@
             font-size: 0.8rem;
             font-weight: 500;
             color: var(--text-secondary);
-            transition: color var(--transition);
             white-space: nowrap;
+            transition: color var(--transition);
         }
 
         .btn-text:hover {
             color: var(--text-primary);
         }
 
-        .minimal-input {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-pill);
-            padding: 8px 14px;
-            font-size: 0.84rem;
-            color: var(--text-primary);
-            outline: none;
-            transition: border-color var(--transition), background var(--transition);
-        }
-
-        .minimal-input::placeholder {
-            color: var(--text-muted);
-        }
-
-        .minimal-input:focus {
-            border-color: var(--accent);
-            background: var(--bg-surface-hover);
-        }
-
-        .minimal-select {
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-pill);
-            padding: 8px 14px;
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            outline: none;
-            cursor: pointer;
-            transition: border-color var(--transition), color var(--transition);
-        }
-
-        .minimal-select:hover,
-        .minimal-select:focus {
-            color: var(--text-primary);
-            border-color: var(--border-subtle);
-        }
-
         /* =====================================================================
-           CONTENIDO PRINCIPAL & VISTA 1: EN CINES
+           MODO DE CARTELERA, FILTROS Y TIRAS HORIZONTALES
            ===================================================================== */
-        .main-content {
-            flex: 1;
-            padding: 24px 0 64px;
-        }
-
         .mode-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 16px;
         }
 
         .mode-toggle {
@@ -469,7 +497,7 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 6px 15px;
+            padding: 6px 14px;
             border-radius: var(--radius-pill);
             font-size: 0.82rem;
             font-weight: 500;
@@ -483,24 +511,20 @@
         }
 
         .mode-btn.active {
-            background: var(--text-primary);
-            color: var(--bg-canvas);
-            font-weight: 600;
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
         }
 
         .mode-count {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
-            font-size: 0.7rem;
-            padding: 1px 6px;
-            border-radius: var(--radius-pill);
-            background: rgba(242, 239, 233, 0.1);
-            color: var(--text-secondary);
+            font-size: 0.72rem;
+            color: var(--text-muted);
         }
 
         .mode-btn.active .mode-count {
-            background: rgba(10, 10, 11, 0.16);
-            color: var(--bg-canvas);
+            color: var(--accent);
         }
 
         .progress-inline {
@@ -508,41 +532,100 @@
             align-items: center;
             gap: 8px;
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
             font-size: 0.74rem;
             color: var(--text-secondary);
         }
 
-        .info-dismiss-bar {
+        .cinema-strip,
+        .genre-strip {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 14px;
-            margin-bottom: 16px;
-            border-radius: var(--radius-md);
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 2px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .cinema-strip::-webkit-scrollbar,
+        .genre-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cinema-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: var(--radius-pill);
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
-            font-size: 0.79rem;
             color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
+        }
+
+        .cinema-pill:hover {
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+        }
+
+        .cinema-pill.active {
+            background: var(--text-primary);
+            border-color: var(--text-primary);
+            color: var(--bg-canvas);
+        }
+
+        .cinema-count-badge {
+            font-family: var(--font-mono);
+            font-variant-numeric: tabular-nums;
+            font-size: 0.7rem;
+            opacity: 0.72;
+        }
+
+        .cinema-warn-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--status-warn);
+            display: inline-block;
         }
 
         .filter-row-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 14px;
         }
 
         .search-wrap {
             flex: 1 1 220px;
-            max-width: 340px;
+            max-width: 380px;
         }
 
-        .search-wrap input {
+        .minimal-input {
             width: 100%;
+            padding: 9px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            font-size: 0.86rem;
+            outline: none;
+            transition: border-color var(--transition), background var(--transition);
+        }
+
+        .minimal-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .minimal-input:focus {
+            border-color: var(--border-subtle);
+            background: var(--bg-elevated);
         }
 
         .filter-controls-right {
@@ -553,20 +636,16 @@
         }
 
         .pill-toggle {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
             padding: 7px 13px;
             border-radius: var(--radius-pill);
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             color: var(--text-secondary);
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.77rem;
+            font-size: 0.76rem;
             font-weight: 500;
-            transition: all var(--transition);
             white-space: nowrap;
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
         }
 
         .pill-toggle:hover {
@@ -576,62 +655,77 @@
 
         .pill-toggle.active {
             background: var(--accent-soft);
-            border-color: rgba(217, 161, 74, 0.45);
+            border-color: rgba(217, 161, 74, 0.5);
             color: var(--accent);
         }
 
-        /* Tira horizontal de géneros */
-        .genre-strip {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            margin-bottom: 26px;
-            scrollbar-width: none;
-            -ms-overflow-style: none;
+        .minimal-select {
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            outline: none;
+            cursor: pointer;
         }
 
-        .genre-strip::-webkit-scrollbar {
-            display: none;
+        .minimal-select option {
+            background: #141417;
+            color: var(--text-primary);
         }
 
         .genre-pill {
-            padding: 6px 14px;
+            padding: 5px 12px;
             border-radius: var(--radius-pill);
-            font-size: 0.8rem;
-            font-weight: 500;
-            color: var(--text-secondary);
             background: transparent;
             border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+            font-size: 0.77rem;
             white-space: nowrap;
-            transition: all var(--transition);
+            flex-shrink: 0;
+            transition: background var(--transition), color var(--transition), border-color var(--transition);
         }
 
         .genre-pill:hover {
             color: var(--text-primary);
-            background: var(--bg-surface);
+            border-color: var(--border-subtle);
         }
 
         .genre-pill.active {
-            background: var(--text-primary);
-            color: var(--bg-canvas);
-            border-color: var(--text-primary);
-            font-weight: 600;
+            background: var(--bg-elevated);
+            border-color: var(--border-subtle);
+            color: var(--text-primary);
+            font-weight: 500;
         }
 
-        /* Rejilla de pósters limpia */
+        .info-dismiss-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           REJILLA DE PÓSTERES (EN CINES)
+           ===================================================================== */
         .movies-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-            gap: 26px 22px;
+            gap: 24px 18px;
         }
 
         .movie-card {
-            cursor: pointer;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            cursor: pointer;
             outline: none;
         }
 
@@ -642,7 +736,7 @@
             overflow: hidden;
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
-            transition: transform var(--transition), border-color var(--transition);
+            transition: transform 220ms ease, border-color var(--transition);
         }
 
         .movie-card:hover .poster-frame,
@@ -651,47 +745,34 @@
             border-color: var(--border-subtle);
         }
 
-        .movie-card:active .poster-frame {
-            transform: scale(0.98);
-        }
-
         .poster-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 320ms ease;
-        }
-
-        .movie-card:hover .poster-img {
-            transform: scale(1.03);
         }
 
         .poster-fallback {
             width: 100%;
             height: 100%;
+            padding: 16px 14px;
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
             justify-content: space-between;
-            padding: 16px;
-            text-align: left;
-            background: linear-gradient(160deg, #16161a 0%, #0e0e10 100%);
-            color: var(--text-primary);
+            background: radial-gradient(circle at 20% 0%, #1d1c20 0%, #111113 70%);
         }
 
         .poster-fallback-top {
             width: 24px;
             height: 2px;
             background: var(--accent);
-            border-radius: 2px;
+            opacity: 0.75;
         }
 
         .poster-fallback-title {
             font-family: var(--font-display);
-            font-size: 1.08rem;
-            font-weight: 500;
-            line-height: 1.25;
+            font-size: 1.15rem;
+            line-height: 1.2;
             color: var(--text-primary);
             display: -webkit-box;
             -webkit-line-clamp: 4;
@@ -701,32 +782,31 @@
 
         .poster-fallback-cinema {
             font-family: var(--font-mono);
-            font-size: 0.66rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-size: 0.7rem;
             color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .poster-rating {
             position: absolute;
             top: 8px;
             left: 8px;
-            padding: 3px 8px;
+            padding: 3px 7px;
             border-radius: var(--radius-sm);
             background: rgba(10, 10, 11, 0.82);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(242, 239, 233, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
             font-size: 0.72rem;
             font-weight: 500;
             color: var(--accent);
-            z-index: 1;
         }
 
         .poster-rating.muted {
-            color: var(--text-secondary);
+            color: var(--text-muted);
         }
 
         .poster-vose-badge {
@@ -735,16 +815,13 @@
             right: 8px;
             padding: 3px 7px;
             border-radius: var(--radius-sm);
-            background: rgba(10, 10, 11, 0.82);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(217, 161, 74, 0.35);
+            background: rgba(10, 10, 11, 0.84);
+            border: 1px solid rgba(217, 161, 74, 0.45);
             font-family: var(--font-mono);
-            font-size: 0.64rem;
+            font-size: 0.68rem;
             font-weight: 500;
-            letter-spacing: 0.04em;
-            color: var(--text-primary);
-            z-index: 1;
+            color: var(--accent);
+            letter-spacing: 0.03em;
         }
 
         .poster-in-cinemas {
@@ -752,32 +829,23 @@
             bottom: 8px;
             left: 8px;
             padding: 3px 8px;
-            border-radius: var(--radius-sm);
-            background: rgba(10, 10, 11, 0.82);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(217, 161, 74, 0.35);
+            border-radius: var(--radius-pill);
+            background: rgba(10, 10, 11, 0.86);
+            border: 1px solid rgba(74, 222, 128, 0.35);
             font-family: var(--font-mono);
             font-size: 0.66rem;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            color: var(--text-primary);
-            pointer-events: none;
-            z-index: 1;
+            color: var(--status-ok);
         }
 
         .poster-hover-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.25) 55%, transparent 100%);
-            opacity: 0;
+            background: linear-gradient(to top, rgba(10, 10, 11, 0.92) 0%, rgba(10, 10, 11, 0.2) 55%, transparent 100%);
             display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            gap: 8px;
-            padding: 14px;
+            align-items: flex-end;
+            padding: 12px;
+            opacity: 0;
             transition: opacity var(--transition);
-            z-index: 2;
         }
 
         .movie-card:hover .poster-hover-overlay {
@@ -785,19 +853,19 @@
         }
 
         .overlay-actions {
+            width: 100%;
             display: flex;
-            align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .overlay-btn {
             flex: 1;
-            padding: 7px 10px;
-            border-radius: var(--radius-pill);
-            font-size: 0.75rem;
+            padding: 7px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.74rem;
             font-weight: 600;
             text-align: center;
-            transition: opacity var(--transition), background var(--transition);
+            white-space: nowrap;
         }
 
         .overlay-btn-play {
@@ -805,33 +873,24 @@
             color: var(--bg-canvas);
         }
 
-        .overlay-btn-play:hover {
-            opacity: 0.9;
-        }
-
         .overlay-btn-info {
-            background: rgba(242, 239, 233, 0.14);
-            backdrop-filter: blur(8px);
+            background: rgba(24, 24, 27, 0.88);
             color: var(--text-primary);
-        }
-
-        .overlay-btn-info:hover {
-            background: rgba(242, 239, 233, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.16);
         }
 
         .movie-meta {
             display: flex;
             flex-direction: column;
-            gap: 3px;
-            padding: 0 2px;
+            gap: 2px;
         }
 
         .movie-title {
             font-family: var(--font-display);
             font-size: 1.02rem;
             font-weight: 500;
-            color: var(--text-primary);
             line-height: 1.25;
+            color: var(--text-primary);
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -840,52 +899,86 @@
 
         .movie-sub {
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.71rem;
-            color: var(--text-secondary);
+            font-size: 0.72rem;
+            color: var(--accent);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .movie-genres {
-            font-size: 0.73rem;
+            font-size: 0.76rem;
             color: var(--text-muted);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        /* Skeleton Loading */
+        /* Skeletons de carga */
         .skeleton-poster {
             aspect-ratio: 2 / 3;
             border-radius: var(--radius-md);
-            background: var(--bg-surface);
-            animation: shimmer 1.4s infinite ease-in-out;
+            background: linear-gradient(90deg, #121214 25%, #1a1a1e 50%, #121214 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s infinite linear;
         }
 
         .skeleton-line {
             height: 12px;
-            border-radius: 4px;
-            background: var(--bg-surface);
             margin-top: 10px;
-            width: 78%;
-            animation: shimmer 1.4s infinite ease-in-out;
+            border-radius: 4px;
+            background: #17171a;
+            width: 82%;
         }
 
         .skeleton-line.short {
-            width: 45%;
             height: 10px;
             margin-top: 6px;
+            width: 52%;
         }
 
         @keyframes shimmer {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 0.85; }
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Estado vacío */
+        .empty-state {
+            text-align: center;
+            padding: 56px 20px;
+            border: 1px dashed var(--border-hairline);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .empty-state h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            max-width: 440px;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-actions,
+        .empty-cinema-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 8px;
         }
 
         /* =====================================================================
-           VISTA 2: MIS CINES (HORARIOS EDITORIALES)
+           VISTA 2: MIS CINES (HORARIOS)
            ===================================================================== */
         .cinemas-status-bar {
             display: flex;
@@ -893,102 +986,31 @@
             justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
-            padding-bottom: 14px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid var(--border-hairline);
         }
 
         .cinemas-status-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.74rem;
-            color: var(--text-secondary);
-        }
-
-        .cinema-strip {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            margin-bottom: 16px;
-            scrollbar-width: none;
-        }
-
-        .cinema-strip::-webkit-scrollbar {
-            display: none;
-        }
-
-        .cinema-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 8px 15px;
-            border-radius: var(--radius-pill);
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            white-space: nowrap;
-            transition: all var(--transition);
-        }
-
-        .cinema-pill:hover {
-            color: var(--text-primary);
-            border-color: var(--border-subtle);
-        }
-
-        .cinema-pill.active {
-            background: var(--text-primary);
-            color: var(--bg-canvas);
-            border-color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .cinema-count-badge {
+            gap: 8px;
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.7rem;
-            padding: 1px 6px;
-            border-radius: var(--radius-pill);
-            background: rgba(242, 239, 233, 0.08);
+            font-size: 0.78rem;
             color: var(--text-secondary);
-        }
-
-        .cinema-pill.active .cinema-count-badge {
-            background: rgba(10, 10, 11, 0.14);
-            color: var(--bg-canvas);
-        }
-
-        .cinema-warn-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--status-err);
-            flex-shrink: 0;
         }
 
         .cinema-action-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 12px;
             flex-wrap: wrap;
-            padding-bottom: 16px;
-            border-bottom: 1px solid var(--border-hairline);
-            margin-bottom: 8px;
         }
 
         .cinema-action-left {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex: 1 1 320px;
             flex-wrap: wrap;
-            flex: 1 1 280px;
         }
 
         .cinema-action-right {
@@ -1003,25 +1025,23 @@
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             border-radius: var(--radius-pill);
-            padding: 2px;
+            padding: 3px;
+            gap: 2px;
         }
 
         .format-seg-btn {
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: var(--radius-pill);
-            font-size: 0.77rem;
+            font-size: 0.78rem;
             font-weight: 500;
             color: var(--text-secondary);
-            transition: all var(--transition);
-        }
-
-        .format-seg-btn:hover {
-            color: var(--text-primary);
+            transition: background var(--transition), color var(--transition);
         }
 
         .format-seg-btn.active {
             background: var(--bg-elevated);
             color: var(--text-primary);
+            box-shadow: inset 0 0 0 1px var(--border-subtle);
         }
 
         .quick-links-strip {
@@ -1029,26 +1049,49 @@
             align-items: center;
             gap: 14px;
             flex-wrap: wrap;
-            padding: 10px 0 4px;
             font-size: 0.78rem;
             color: var(--text-muted);
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-hairline);
         }
 
         .cinema-error-banner {
-            margin: 14px 0;
-            padding: 14px 16px;
-            border-radius: var(--radius-md);
-            background: var(--bg-surface);
-            border: 1px solid rgba(248, 113, 113, 0.28);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(217, 161, 74, 0.08);
+            border: 1px solid rgba(217, 161, 74, 0.3);
+            font-size: 0.82rem;
+            color: var(--text-primary);
             flex-wrap: wrap;
-            font-size: 0.83rem;
         }
 
-        /* Filas de programación editorial */
+        .diagnostic-details {
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .diagnostic-details summary {
+            cursor: pointer;
+            color: var(--accent);
+        }
+
+        .diagnostic-details pre {
+            margin-top: 8px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            background: rgba(0, 0, 0, 0.45);
+            overflow-x: auto;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+
         .schedule-list {
             display: flex;
             flex-direction: column;
@@ -1056,16 +1099,16 @@
 
         .schedule-row {
             display: grid;
-            grid-template-columns: 52px minmax(0, 1fr);
-            gap: 18px;
-            padding: 22px 0;
+            grid-template-columns: 62px 1fr;
+            gap: 16px;
+            padding: 18px 0;
             border-bottom: 1px solid var(--border-hairline);
             align-items: start;
         }
 
         .schedule-thumb {
-            width: 52px;
-            height: 78px;
+            width: 62px;
+            aspect-ratio: 2 / 3;
             border-radius: var(--radius-sm);
             overflow: hidden;
             background: var(--bg-surface);
@@ -1073,11 +1116,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--text-muted);
             font-family: var(--font-display);
-            font-style: italic;
-            font-size: 0.9rem;
-            flex-shrink: 0;
+            font-size: 1.1rem;
+            color: var(--text-muted);
             cursor: pointer;
         }
 
@@ -1089,10 +1130,10 @@
         }
 
         .schedule-body {
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            min-width: 0;
+            gap: 10px;
         }
 
         .schedule-head {
@@ -1112,31 +1153,25 @@
 
         .schedule-title {
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1.24rem;
             font-weight: 500;
+            line-height: 1.2;
             color: var(--text-primary);
-            letter-spacing: -0.01em;
-            line-height: 1.25;
             cursor: pointer;
         }
 
         .schedule-title:hover {
-            color: #ffffff;
-            text-decoration: underline;
-            text-underline-offset: 4px;
+            color: var(--accent);
         }
 
         .schedule-rating {
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
             font-size: 0.76rem;
-            font-weight: 500;
             color: var(--accent);
         }
 
         .schedule-genre {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
@@ -1153,141 +1188,56 @@
         }
 
         .schedule-cinema-label {
-            font-size: 0.78rem;
-            font-weight: 500;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
             color: var(--text-secondary);
         }
 
         .format-line {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 10px;
             flex-wrap: wrap;
         }
 
         .format-tag {
             font-family: var(--font-mono);
-            font-size: 0.68rem;
-            font-weight: 500;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.04em;
             color: var(--text-muted);
-            min-width: 72px;
+            min-width: 68px;
+            padding-top: 4px;
         }
 
         .times-row {
             display: flex;
-            align-items: center;
-            gap: 6px;
             flex-wrap: wrap;
+            gap: 6px;
         }
 
         .time-pill {
             font-family: var(--font-mono);
             font-variant-numeric: tabular-nums;
-            font-size: 0.79rem;
+            font-size: 0.8rem;
             font-weight: 500;
             padding: 4px 10px;
             border-radius: var(--radius-sm);
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             color: var(--text-primary);
-            transition: border-color var(--transition), background var(--transition);
-        }
-
-        .time-pill:hover {
-            border-color: var(--border-subtle);
-            background: var(--bg-surface-hover);
         }
 
         /* =====================================================================
-           ESTADOS VACÍOS SOBRIOS
-           ===================================================================== */
-        .empty-state {
-            max-width: 480px;
-            margin: 48px auto;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .empty-state h3 {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            letter-spacing: -0.015em;
-        }
-
-        .empty-state p {
-            font-size: 0.87rem;
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-
-        .empty-actions {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 6px;
-        }
-
-        .empty-cinema-links {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-top: 10px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-
-        .diagnostic-details {
-            margin-top: 12px;
-            width: 100%;
-            text-align: left;
-            font-size: 0.76rem;
-            color: var(--text-muted);
-        }
-
-        .diagnostic-details summary {
-            cursor: pointer;
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        .diagnostic-details pre {
-            margin-top: 10px;
-            padding: 12px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            overflow-x: auto;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            color: var(--text-secondary);
-        }
-
-        /* =====================================================================
-           BARRA DE NAVEGACIÓN INFERIOR NATIVA (SOLO MÓVIL <= 720px)
-           ===================================================================== */
-        .mobile-tabbar {
-            display: none;
-        }
-
-        /* =====================================================================
-           MODALES (FICHA EDITORIAL & AJUSTES)
+           MODALES (FICHA EDITORIAL Y AJUSTES)
            ===================================================================== */
         .modal-backdrop {
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: rgba(0, 0, 0, 0.76);
+            background: rgba(5, 5, 7, 0.78);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             display: flex;
@@ -1298,62 +1248,25 @@
         }
 
         .modal-sheet {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90dvh;
+            overflow-y: auto;
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
             border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 540px;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
         }
 
-        .modal-sheet.detail-sheet {
-            max-width: 740px;
+        .detail-sheet {
+            max-width: 680px;
+            overflow-x: hidden;
         }
 
-        .modal-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 18px 22px;
-            border-bottom: 1px solid var(--border-hairline);
-            position: sticky;
-            top: 0;
-            background: rgba(17, 17, 19, 0.95);
-            backdrop-filter: blur(12px);
-            z-index: 3;
-        }
-
-        .modal-top h3 {
-            font-family: var(--font-display);
-            font-size: 1.24rem;
-            font-weight: 500;
-            letter-spacing: -0.015em;
-        }
-
-        .modal-close-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius-pill);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            background: rgba(242, 239, 233, 0.06);
-            transition: background var(--transition), color var(--transition);
-        }
-
-        .modal-close-btn:hover {
-            background: rgba(242, 239, 233, 0.12);
-            color: var(--text-primary);
-        }
-
-        /* Ficha editorial de película */
         .detail-hero {
             position: relative;
-            min-height: 170px;
-            background: #0d0d0f;
+            min-height: 64px;
+            background: linear-gradient(135deg, #16161a 0%, #0d0d0f 100%);
             overflow: hidden;
         }
 
@@ -1362,79 +1275,72 @@
             height: 220px;
             object-fit: cover;
             display: block;
-            opacity: 0.42;
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 100%);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0) 100%);
+            opacity: 0.68;
+            mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 45%, transparent 100%);
         }
 
         .detail-close-float {
             position: absolute;
             top: 14px;
             right: 14px;
-            z-index: 4;
             width: 34px;
             height: 34px;
             border-radius: var(--radius-pill);
-            background: rgba(10, 10, 11, 0.72);
-            backdrop-filter: blur(8px);
+            background: rgba(10, 10, 11, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: var(--text-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(242, 239, 233, 0.12);
+            font-size: 0.9rem;
         }
 
         .detail-body {
-            padding: 0 26px 28px;
-            margin-top: -54px;
-            position: relative;
-            z-index: 2;
+            padding: 20px 24px 26px;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 18px;
         }
 
         .detail-header-row {
             display: flex;
-            gap: 20px;
             align-items: flex-end;
+            gap: 18px;
         }
 
         .detail-poster {
-            width: 104px;
+            width: 86px;
             aspect-ratio: 2 / 3;
             border-radius: var(--radius-sm);
             object-fit: cover;
             border: 1px solid var(--border-subtle);
-            background: var(--bg-canvas);
             flex-shrink: 0;
         }
 
         .detail-title-col {
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding-bottom: 4px;
+            gap: 6px;
         }
 
         .detail-title {
             font-family: var(--font-display);
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             font-weight: 500;
-            letter-spacing: -0.02em;
-            line-height: 1.15;
+            line-height: 1.12;
             color: var(--text-primary);
         }
 
         .detail-meta-line {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
             font-family: var(--font-mono);
-            font-variant-numeric: tabular-nums;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
         }
 
         .detail-rating {
@@ -1444,8 +1350,8 @@
 
         .detail-synopsis {
             font-size: 0.92rem;
+            line-height: 1.6;
             color: var(--text-secondary);
-            line-height: 1.65;
         }
 
         .detail-actions {
@@ -1456,11 +1362,12 @@
         }
 
         .trailer-embed-box {
+            position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
             border-radius: var(--radius-md);
             overflow: hidden;
-            background: #000000;
+            background: #000;
             border: 1px solid var(--border-hairline);
         }
 
@@ -1471,7 +1378,7 @@
         }
 
         .detail-showtimes-section {
-            padding-top: 18px;
+            padding-top: 14px;
             border-top: 1px solid var(--border-hairline);
             display: flex;
             flex-direction: column;
@@ -1480,16 +1387,44 @@
 
         .detail-section-label {
             font-family: var(--font-mono);
-            font-size: 0.7rem;
-            font-weight: 500;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
             color: var(--text-muted);
         }
 
-        /* Ajustes */
+        /* Modal Ajustes */
+        .modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .modal-top h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 500;
+        }
+
+        .modal-close-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-pill);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+        }
+
+        .modal-close-btn:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
         .settings-body {
-            padding: 22px;
+            padding: 20px 22px 24px;
             display: flex;
             flex-direction: column;
             gap: 18px;
@@ -1502,16 +1437,9 @@
         }
 
         .field label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 500;
             color: var(--text-primary);
-        }
-
-        .field input[type="url"],
-        .field input[type="password"] {
-            width: 100%;
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
         }
 
         .field-hint {
@@ -1520,40 +1448,76 @@
             line-height: 1.45;
         }
 
+        .settings-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .settings-section-title {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+
         .health-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
         }
 
         .health-pill {
             padding: 10px 12px;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             background: var(--bg-canvas);
             border: 1px solid var(--border-hairline);
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 2px;
         }
 
         .health-pill-label {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-size: 0.72rem;
             color: var(--text-muted);
         }
 
         .health-pill-val {
             font-family: var(--font-mono);
             font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--text-secondary);
+            color: var(--text-primary);
         }
 
         .health-pill-val.ok { color: var(--status-ok); }
         .health-pill-val.warn { color: var(--status-warn); }
         .health-pill-val.err { color: var(--status-err); }
+
+        .inline-status {
+            padding: 9px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.78rem;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-secondary);
+        }
+
+        .inline-status.ok {
+            border-color: rgba(74, 222, 128, 0.35);
+            color: var(--status-ok);
+        }
+
+        .inline-status.warn {
+            border-color: rgba(217, 161, 74, 0.35);
+            color: var(--accent);
+        }
+
+        .inline-status.err {
+            border-color: rgba(248, 113, 113, 0.35);
+            color: var(--status-err);
+        }
 
         .toggle-row {
             display: flex;
@@ -1580,7 +1544,7 @@
         }
 
         .toggle-row-sub {
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
@@ -1588,108 +1552,110 @@
             width: 18px;
             height: 18px;
             accent-color: var(--accent);
-            cursor: pointer;
             flex-shrink: 0;
         }
 
-        .inline-status {
-            font-family: var(--font-mono);
-            font-size: 0.76rem;
-            padding: 10px 12px;
-            border-radius: var(--radius-sm);
-            background: var(--bg-canvas);
-            border: 1px solid var(--border-hairline);
-            color: var(--text-secondary);
-            line-height: 1.45;
-        }
-
-        .inline-status.ok {
-            color: var(--status-ok);
-            border-color: rgba(74, 222, 128, 0.28);
-        }
-
-        .inline-status.warn {
-            color: var(--status-warn);
-            border-color: rgba(217, 161, 74, 0.35);
-        }
-
-        .inline-status.err {
-            color: var(--status-err);
-            border-color: rgba(248, 113, 113, 0.28);
-        }
-
-        .settings-section {
-            border-top: 1px solid var(--border-hairline);
-            padding-top: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .settings-section-title {
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--text-muted);
-        }
-
         .pwa-card {
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
             background: var(--bg-canvas);
             border: 1px solid var(--border-hairline);
-            border-radius: var(--radius-md);
-            padding: 14px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
             display: flex;
             flex-direction: column;
             gap: 10px;
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
         }
 
         .pwa-badge-installed {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
             font-family: var(--font-mono);
-            font-size: 0.75rem;
+            font-size: 0.76rem;
             color: var(--status-ok);
         }
 
         .settings-collapsible {
-            border-top: 1px solid var(--border-hairline);
-            padding-top: 14px;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-hairline);
         }
 
         .settings-collapsible summary {
-            cursor: pointer;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: var(--text-secondary);
-            list-style: none;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            list-style: none;
         }
 
-        .settings-collapsible summary:hover {
-            color: var(--text-primary);
+        .settings-collapsible summary::-webkit-details-marker {
+            display: none;
         }
 
         .settings-footer {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            padding-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid var(--border-hairline);
-            flex-wrap: wrap;
         }
 
         /* =====================================================================
-           RESPONSIVE & MODO APP MÓVIL (<= 720px)
+           NAVEGACIÓN INFERIOR NATIVA EN MÓVIL (<= 720px)
            ===================================================================== */
+        .mobile-tabbar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            height: calc(var(--mobile-nav-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            background: rgba(12, 12, 14, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .mobile-tab {
+            position: relative;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-size: 0.68rem;
+            font-weight: 500;
+        }
+
+        .mobile-tab.active {
+            color: var(--text-primary);
+        }
+
+        .mobile-tab.active svg {
+            color: var(--accent);
+        }
+
+        .mobile-tab-dot {
+            position: absolute;
+            top: 9px;
+            right: calc(50% - 14px);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--status-warn);
+        }
+
+        .mobile-tab-dot.ok { background: var(--status-ok); }
+        .mobile-tab-dot.warn { background: var(--status-warn); }
+        .mobile-tab-dot.err { background: var(--status-err); }
+
         @media (max-width: 720px) {
             .container {
                 padding: 0 16px;
@@ -1697,7 +1663,7 @@
 
             .header-inner {
                 grid-template-columns: 1fr auto;
-                height: 56px;
+                height: 58px;
             }
 
             .desktop-nav,
@@ -1705,150 +1671,87 @@
                 display: none;
             }
 
-            .sync-chip-text {
+            .brand-date {
                 display: none;
             }
 
             .main-content {
-                padding: 20px 0 calc(var(--mobile-nav-height) + var(--safe-bottom) + 28px);
+                padding-top: 16px;
+                padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 28px);
             }
 
             .movies-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 18px 14px;
+                gap: 18px 12px;
             }
 
             .poster-hover-overlay {
                 display: none;
             }
 
-            /* Barra de navegación inferior fija estilo app nativa */
             .mobile-tabbar {
-                display: grid;
-                grid-template-columns: repeat(3, 1fr);
-                position: fixed;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                z-index: 45;
-                height: calc(var(--mobile-nav-height) + var(--safe-bottom));
-                padding-bottom: var(--safe-bottom);
-                background: rgba(10, 10, 11, 0.9);
-                backdrop-filter: blur(20px);
-                -webkit-backdrop-filter: blur(20px);
-                border-top: 1px solid var(--border-hairline);
-            }
-
-            .mobile-tab {
-                position: relative;
                 display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                gap: 4px;
-                color: var(--text-muted);
-                font-size: 0.7rem;
-                font-weight: 500;
-                transition: color var(--transition);
             }
 
-            .mobile-tab.active {
-                color: var(--text-primary);
-            }
-
-            .mobile-tab.active svg {
-                color: var(--accent);
-            }
-
-            .mobile-tab-dot {
-                position: absolute;
-                top: 9px;
-                right: calc(50% - 14px);
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: var(--status-warn);
-            }
-
-            .mobile-tab-dot.ok { background: var(--status-ok); }
-            .mobile-tab-dot.warn { background: var(--status-warn); }
-            .mobile-tab-dot.err { background: var(--status-err); }
-
-            /* Bottom-sheet para modales en móvil */
             .modal-backdrop {
                 align-items: flex-end;
                 padding: 0;
             }
 
-            .modal-sheet,
-            .modal-sheet.detail-sheet {
+            .modal-sheet {
                 max-width: 100%;
                 max-height: 92dvh;
-                border-bottom-left-radius: 0;
-                border-bottom-right-radius: 0;
+                border-radius: 18px 18px 0 0;
                 border-bottom: none;
                 padding-bottom: var(--safe-bottom);
             }
 
-            .detail-header-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .detail-body {
-                padding: 0 18px 24px;
-                margin-top: -40px;
-            }
-
-            .detail-title {
-                font-size: 1.48rem;
-            }
-
             .schedule-row {
-                grid-template-columns: 44px minmax(0, 1fr);
-                gap: 14px;
+                grid-template-columns: 52px 1fr;
+                gap: 12px;
             }
 
             .schedule-thumb {
-                width: 44px;
-                height: 66px;
+                width: 52px;
             }
         }
     </style>
 </head>
 <body>
-
     <!-- ===================================================================== -->
     <!-- CABECERA EDITORIAL                                                    -->
     <!-- ===================================================================== -->
     <header class="site-header">
         <div class="container header-inner">
             <div class="brand">
-                <span class="brand-wordmark">Cartelera<em>.</em></span>
+                <a href="#" class="brand-wordmark" aria-label="Cartelera">Cartelera<em>.</em></a>
                 <span id="header-date" class="brand-date"></span>
             </div>
 
-            <nav class="desktop-nav" aria-label="Vistas principales">
+            <nav class="desktop-nav" aria-label="Secciones principales">
                 <button id="tab-movies" type="button" class="seg-btn active">En cines</button>
                 <button id="tab-cinemas" type="button" class="seg-btn">Mis cines</button>
             </nav>
 
             <div class="header-actions">
                 <div id="header-sync-chip" class="sync-chip hidden" aria-live="polite">
-                    <span class="mini-spinner" aria-hidden="true"></span>
-                    <span id="header-sync-text" class="sync-chip-text">Cines...</span>
+                    <span class="mini-spinner"></span>
+                    <span id="header-sync-text">Sincronizando...</span>
                 </div>
+
                 <button id="btn-install-header" type="button" class="install-pill-btn hidden" title="Instalar como Web App">
                     <span>Instalar</span>
                 </button>
-                <button id="btn-refresh" type="button" class="icon-btn" title="Recargar datos de hoy" aria-label="Recargar datos de hoy">
+
+                <button id="btn-refresh" type="button" class="icon-btn" title="Actualizar cartelera y horarios" aria-label="Actualizar">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
                         <polyline points="21 3 21 9 15 9"/>
                     </svg>
                 </button>
-                <button id="btn-settings-desktop" type="button" class="icon-btn" title="Ajustes y Backend" aria-label="Ajustes y Backend">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                <button id="btn-settings-desktop" type="button" class="icon-btn" title="Ajustes" aria-label="Ajustes">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
                     </svg>
@@ -1866,11 +1769,17 @@
         </div>
     </div>
 
+    <!-- BARRA SELECTORA DE DÍAS (SINCRONIZADA ENTRE EN MIS CINES Y MIS CINES) -->
+    <div id="date-bar" class="date-bar">
+        <div class="container">
+            <div id="date-strip" class="date-strip" role="tablist" aria-label="Seleccionar día"></div>
+        </div>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- VISTA 1: EN CINES                                                     -->
     <!-- ===================================================================== -->
     <main id="view-movies" class="container main-content">
-        <!-- Selector principal de modo: En mis cines (defecto) / Estrenos España -->
         <div class="mode-bar">
             <div class="mode-toggle" role="tablist" aria-label="Modo de cartelera">
                 <button id="mode-my-cinemas" type="button" class="mode-btn active" role="tab" aria-selected="true">
@@ -1885,10 +1794,8 @@
             <div id="movies-progress-line" class="progress-inline hidden"></div>
         </div>
 
-        <!-- Tira de filtro por cine (solo visible en modo En mis cines) -->
         <div id="movies-cinema-strip" class="cinema-strip" role="tablist" aria-label="Filtrar por cine"></div>
 
-        <!-- Barra compacta de búsqueda, filtros rápidos y orden -->
         <div class="filter-row-top">
             <div class="search-wrap">
                 <input id="movies-search" type="search" class="minimal-input" placeholder="Buscar película...">
@@ -1908,7 +1815,6 @@
 
         <div id="genre-strip" class="genre-strip" role="tablist" aria-label="Filtrar por género"></div>
 
-        <!-- Aviso discreto descartable si hay películas sin /api/search -->
         <div id="unmatched-info-bar" class="info-dismiss-bar hidden">
             <span id="unmatched-info-text"></span>
             <button id="btn-dismiss-unmatched" type="button" class="btn-text" aria-label="Cerrar aviso">✕</button>
@@ -2014,7 +1920,7 @@
                 <div id="detail-trailer-box" class="trailer-embed-box hidden"></div>
 
                 <div class="detail-showtimes-section">
-                    <span class="detail-section-label">Sesiones hoy en tus cines</span>
+                    <span id="detail-showtimes-label" class="detail-section-label">Sesiones hoy en tus cines</span>
                     <div id="detail-showtimes-content"></div>
                 </div>
             </div>
@@ -2031,7 +1937,6 @@
                 <button id="btn-close-settings" type="button" class="modal-close-btn" aria-label="Cerrar">✕</button>
             </div>
             <div class="settings-body">
-                <!-- URL Cloudflare Worker -->
                 <div class="field">
                     <label for="input-worker-url">URL del Cloudflare Worker</label>
                     <input id="input-worker-url" type="url" class="minimal-input" placeholder="https://pelis.sergiocobaa.workers.dev">
@@ -2043,7 +1948,6 @@
                     <button id="btn-restore-default" type="button" class="btn-ghost">Restaurar defecto</button>
                 </div>
 
-                <!-- Panel diagnóstico /api/health -->
                 <div class="settings-section">
                     <span class="settings-section-title">Estado del Backend (/api/health)</span>
                     <div class="health-grid">
@@ -2067,7 +1971,6 @@
                     <div id="settings-health-note" class="inline-status hidden"></div>
                 </div>
 
-                <!-- Carga automática -->
                 <label class="toggle-row" for="toggle-autoload">
                     <span class="toggle-row-text">
                         <span class="toggle-row-title">Cargar horarios de mis 4 cines automáticamente al abrir</span>
@@ -2076,13 +1979,11 @@
                     <input id="toggle-autoload" type="checkbox" class="toggle-checkbox" checked>
                 </label>
 
-                <!-- Bloque de instalación Web App (PWA) -->
                 <div class="settings-section">
                     <span class="settings-section-title">Instalar como Web App</span>
                     <div id="pwa-install-card" class="pwa-card"></div>
                 </div>
 
-                <!-- Opción plegable avanzada: TMDB directo -->
                 <details class="settings-collapsible">
                     <summary>
                         <span>Respaldo avanzado: Token TMDB directo (opcional)</span>
@@ -2095,23 +1996,22 @@
                     </div>
                 </details>
 
-                <!-- Código actualizado del Cloudflare Worker -->
                 <details class="settings-collapsible" open>
                     <summary>
-                        <span>Actualizar Cloudflare Worker v3 (fix Yelmo vía Publicine + respaldo SerpApi)</span>
+                        <span>Actualizar Cloudflare Worker v4.1 (varios días + secuelas/reestrenos separados)</span>
                         <span style="font-size:0.75rem; color:var(--text-muted);">▾</span>
                     </summary>
                     <div class="field" style="margin-top:12px;">
-                        <span class="field-hint">Copia este código y pégalo en tu Worker de Cloudflare (<code>pelis.sergiocobaa.workers.dev</code>). Lee tus 4 cines (incluido <strong>Yelmo Westfield La Maquinista</strong>) desde Publicine con respaldo automático en Cinerama y SerpApi, además de <code>/api/search</code>.</span>
+                        <span class="field-hint">Copia este código y pégalo en tu Worker de Cloudflare (<code>pelis.sergiocobaa.workers.dev</code>). Mejora <code>/api/search</code> para diferenciar entregas y reestrenos (p. ej. <strong>Dune</strong>, <strong>Dune: Parte Dos</strong> y <strong>Dune: Parte Tres</strong>) y mantiene soporte multi-día en tus 4 cines.</span>
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
-                            <button id="btn-copy-worker-code" type="button" class="btn-primary">Copiar worker.js v3</button>
+                            <button id="btn-copy-worker-code" type="button" class="btn-primary">Copiar worker.js v4.1</button>
                             <span id="copy-worker-feedback" class="mono" style="font-size:0.74rem; color:var(--status-ok);"></span>
                         </div>
                     </div>
                 </details>
 
                 <div class="settings-footer">
-                    <button id="btn-clear-cache" type="button" class="btn-text">Limpiar caché de hoy</button>
+                    <button id="btn-clear-cache" type="button" class="btn-text">Limpiar caché local</button>
                     <button id="btn-close-settings-footer" type="button" class="btn-ghost">Cerrar</button>
                 </div>
             </div>
@@ -2164,16 +2064,17 @@
 
             const TMDB_IMG_W500 = 'https://image.tmdb.org/t/p/w500';
             const TMDB_IMG_W780 = 'https://image.tmdb.org/t/p/w780';
-            const LOOKUP_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 días
+            const LOOKUP_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+            const LOOKUP_PREFIX = 'ce_lookup_v2_';
 
-            // Código actualizado v3 para Cloudflare Workers (Publicine + Cinerama + SerpApi + /api/search)
+            // Código actualizado v4.1 para Cloudflare Workers (Multi-día + Publicine + Cinerama + SerpApi + /api/search con separación de secuelas)
             const UPDATED_WORKER_CODE = [
                 '/**',
-                ' * Cloudflare Worker Backend v3 para Cartelera Express',
+                ' * Cloudflare Worker Backend v4.1 para Cartelera Express (Multi-día + Secuelas/Reestrenos)',
                 ' * Secrets: TMDB_TOKEN, SERPAPI_KEY (opcional respaldo) | Binding KV opcional: CACHE',
                 ' */',
                 '',
-                'const WORKER_VERSION = "3.0-publicine";',
+                'const WORKER_VERSION = "4.1-sequels";',
                 '',
                 'const CORS_HEADERS = {',
                 '  "Access-Control-Allow-Origin": "*",',
@@ -2224,7 +2125,25 @@
                 '}',
                 '',
                 'function getTodayKey() {',
-                '  return new Date().toISOString().slice(0, 10);',
+                '  try {',
+                '    return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" }).format(new Date());',
+                '  } catch (e) {',
+                '    return new Date().toISOString().slice(0, 10);',
+                '  }',
+                '}',
+                '',
+                'function addDaysIso(iso, offset) {',
+                '  const parts = iso.split("-").map(Number);',
+                '  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + offset));',
+                '  return d.toISOString().slice(0, 10);',
+                '}',
+                '',
+                'function diffDaysIso(fromIso, toIso) {',
+                '  const a = fromIso.split("-").map(Number);',
+                '  const b = toIso.split("-").map(Number);',
+                '  const t1 = Date.UTC(a[0], a[1] - 1, a[2]);',
+                '  const t2 = Date.UTC(b[0], b[1] - 1, b[2]);',
+                '  return Math.round((t2 - t1) / 86400000);',
                 '}',
                 '',
                 'async function readHtmlWithCharset(res) {',
@@ -2280,6 +2199,55 @@
                 '  if (/^V\\.?O\\.?S\\.?E\\.?$|^VOS$/.test(u)) return "VOSE";',
                 '  if (/^CATAL[AÀ]$/.test(u)) return "Català";',
                 '  return raw.trim();',
+                '}',
+                '',
+                'function extractPublicineDayUrls(html, baseUrl, todayIso) {',
+                '  const monthsEs = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];',
+                '  const monthsCa = ["gen", "feb", "mar", "abr", "mai", "jun", "jul", "ago", "set", "oct", "nov", "des"];',
+                '  const candidates = [];',
+                '  for (let offset = 0; offset < 10; offset++) {',
+                '    const iso = addDaysIso(todayIso, offset);',
+                '    const [y, m, d] = iso.split("-");',
+                '    const mIdx = Number(m) - 1;',
+                '    candidates.push({',
+                '      iso, offset, y, m, d, dayNum: String(Number(d)),',
+                '      mEs: monthsEs[mIdx], mCa: monthsCa[mIdx]',
+                '    });',
+                '  }',
+                '',
+                '  const dayUrls = {};',
+                '  const anchorRe = /<a\\b([^>]*)>([\\s\\S]*?)<\\/a>/gi;',
+                '  let match;',
+                '  while ((match = anchorRe.exec(html)) !== null) {',
+                '    const attrs = match[1] || "";',
+                '    const hrefMatch = attrs.match(/\\bhref\\s*=\\s*["\']([^"\']+)["\']/i);',
+                '    const dataUrlMatch = attrs.match(/\\bdata-(?:href|url)\\s*=\\s*["\']([^"\']+)["\']/i);',
+                '    let rawHref = (dataUrlMatch && dataUrlMatch[1]) || (hrefMatch && hrefMatch[1]) || "";',
+                '    if (!rawHref || /^javascript:/i.test(rawHref)) continue;',
+                '',
+                '    const innerText = decodeHtmlEntities(match[2].replace(/<[^>]+>/g, " "))',
+                '      .toLowerCase()',
+                '      .normalize("NFD")',
+                '      .replace(/[\\u0300-\\u036f]/g, "")',
+                '      .replace(/\\s+/g, " ")',
+                '      .trim();',
+                '',
+                '    for (const c of candidates) {',
+                '      if (dayUrls[c.iso]) continue;',
+                '      const hrefHasIso = rawHref.includes(c.iso) || rawHref.includes(c.d + "-" + c.m + "-" + c.y) || rawHref.includes(c.y + c.m + c.d) || rawHref.includes(c.d + "/" + c.m + "/" + c.y);',
+                '      const hasDayWord = new RegExp("(^|\\\\D)0?" + c.dayNum + "(\\\\D|$)").test(innerText);',
+                '      const hasMonthWord = innerText.includes(c.mEs) || innerText.includes(c.mCa);',
+                '      const hasRelWord = (c.offset === 0 && /\\b(?:hoy|avui)\\b/.test(innerText)) || (c.offset === 1 && /\\b(?:manana|dema)\\b/.test(innerText));',
+                '',
+                '      if (hrefHasIso || (hasDayWord && (hasMonthWord || hasRelWord))) {',
+                '        try {',
+                '          dayUrls[c.iso] = rawHref.startsWith("#") ? rawHref : new URL(rawHref, baseUrl).toString();',
+                '        } catch (e) {}',
+                '        break;',
+                '      }',
+                '    }',
+                '  }',
+                '  return dayUrls;',
                 '}',
                 '',
                 'function parsePublicineHtml(html) {',
@@ -2348,11 +2316,22 @@
                 '  return movies;',
                 '}',
                 '',
-                'function parseCineramaHtml(html) {',
+                'function parseCineramaHtml(html, targetDateIso, todayIso) {',
                 '  const text = decodeHtmlEntities(String(html || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " "));',
                 '  const sections = text.split(/(?=\\b\\d+\\s+pel[ií]culas\\s+(?:hoy|ma[nñ]ana|el\\s+))/i);',
+                '  const offset = diffDaysIso(todayIso, targetDateIso);',
+                '  const dayNum = String(Number(targetDateIso.slice(8, 10)));',
+                '',
+                '  const targetSections = sections.filter(sec => {',
+                '    const head = sec.slice(0, 90).toLowerCase();',
+                '    if (offset === 0) return /\\bhoy\\b/.test(head);',
+                '    if (offset === 1) return /\\bma[nñ]ana\\b/.test(head);',
+                '    return new RegExp("\\\\bel\\\\s+[a-záéíóúñ]+\\\\s+0?" + dayNum + "\\\\b").test(head);',
+                '  });',
+                '  const listToScan = targetSections.length ? targetSections : (offset === 0 ? sections : []);',
                 '  const sessionRe = /Entradas para\\s+(.+?)\\s+a las\\s+([01]?\\d|2[0-3]):([0-5]\\d)([^()]{0,90})\\(/gi;',
-                '  for (const sec of sections) {',
+                '',
+                '  for (const sec of listToScan) {',
                 '    const map = new Map();',
                 '    let m;',
                 '    while ((m = sessionRe.exec(sec)) !== null) {',
@@ -2390,13 +2369,121 @@
                 '  return res.json();',
                 '}',
                 '',
-                'function normalizeSerpShowtimes(serpData) {',
+                'function cleanTitleForSearch(raw) {',
+                '  return String(raw || "")',
+                '    .replace(/^\\s*(?:reestreno|preestreno|ciclo)\\s*(?:[:\\-–]\\s*|\\s+)/i, "")',
+                '    .replace(/^\\s*estreno\\s*[:\\-–]\\s*/i, "")',
+                '    .replace(/\\((?:vose|vos|vo|ve|esp|cat|catal[aà]|castellano|3d|2d|imax|isense|atmos|dolby|4de|ice|screenx|subtitulada|doblada|estreno|reestreno|digital)[^)]*\\)/gi, " ")',
+                '    .replace(/\\[[^\\]]*\\]/g, " ")',
+                '    .replace(/\\b(?:vose|vos|imax|isense|atmos|4de|screenx|3d|dolby\\s*atmos)\\b/gi, " ")',
+                '    .replace(/\\s+/g, " ")',
+                '    .trim();',
+                '}',
+                '',
+                'function parseTitleSignature(raw) {',
+                '  const cleaned = cleanTitleForSearch(raw);',
+                '  const yearMatch = cleaned.match(/\\(\\s*((?:19|20)\\d{2})\\s*\\)|\\b((?:19|20)\\d{2})\\s*$/);',
+                '  const year = yearMatch ? (yearMatch[1] || yearMatch[2] || "") : "";',
+                '  const withoutYear = yearMatch ? cleaned.replace(yearMatch[0], " ") : cleaned;',
+                '  const norm = withoutYear',
+                '    .toLowerCase()',
+                '    .normalize("NFD")',
+                '    .replace(/[\\u0300-\\u036f]/g, "")',
+                '    .replace(/\\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\\s+(?:uno|una|un|one|primera|first|i|1)\\b/g, "parte 1")',
+                '    .replace(/\\b(?:primera|un|una)\\s+part\\b/g, "parte 1")',
+                '    .replace(/\\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\\s+(?:dos|dues|two|segunda|segona|second|ii|2)\\b/g, "parte 2")',
+                '    .replace(/\\b(?:segona|dos|dues)\\s+part\\b/g, "parte 2")',
+                '    .replace(/\\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\\s+(?:tres|three|tercera|third|iii|3)\\b/g, "parte 3")',
+                '    .replace(/\\b(?:tercera|tres)\\s+part\\b/g, "parte 3")',
+                '    .replace(/\\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\\s+(?:cuatro|quatre|four|cuarta|quarta|fourth|iv|4)\\b/g, "parte 4")',
+                '    .replace(/\\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\\s+(?:cinco|cinc|five|quinta|cinquena|fifth|v|5)\\b/g, "parte 5")',
+                '    .replace(/\\biv\\b/g, "4").replace(/\\biii\\b/g, "3").replace(/\\bii\\b/g, "2")',
+                '    .replace(/[^a-z0-9\\s]/g, " ")',
+                '    .replace(/\\s+/g, " ")',
+                '    .trim();',
+                '  let installment = "";',
+                '  let base = norm;',
+                '  const explicitPart = norm.match(/\\bparte\\s+([1-9])\\b/);',
+                '  if (explicitPart) {',
+                '    installment = explicitPart[1];',
+                '    base = norm.replace(/\\bparte\\s+[1-9]\\b/, " ").replace(/\\s+/g, " ").trim();',
+                '  } else {',
+                '    const trailingNum = norm.match(/^(.+?)\\s+([2-9])$/);',
+                '    if (trailingNum && trailingNum[1].length >= 2) {',
+                '      installment = trailingNum[2];',
+                '      base = trailingNum[1].trim();',
+                '    }',
+                '  }',
+                '  const otherNums = (base.match(/\\b\\d+\\b/g) || []).join(",");',
+                '  const effInst = installment || "1";',
+                '  return { norm, base, installment, effInst, otherNums, year };',
+                '}',
+                '',
+                'function scoreTitleMatch(rawQuery, tmdbMovie) {',
+                '  if (!tmdbMovie) return 0;',
+                '  const sigA = parseTitleSignature(rawQuery);',
+                '  if (!sigA.norm) return 0;',
+                '  const tmdbYear = (tmdbMovie.release_date || "").slice(0, 4);',
+                '  if (sigA.year && tmdbYear && Math.abs(Number(sigA.year) - Number(tmdbYear)) > 1) return 0;',
+                '  const cands = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);',
+                '  let best = 0;',
+                '  for (const cRaw of cands) {',
+                '    const sigB = parseTitleSignature(cRaw);',
+                '    if (!sigB.norm) continue;',
+                '    if (sigA.effInst !== sigB.effInst) continue;',
+                '    if (sigA.otherNums !== sigB.otherNums) continue;',
+                '    let score = 0;',
+                '    if (sigA.norm === sigB.norm) score = 100;',
+                '    else if (sigA.base && sigA.base === sigB.base) score = 95;',
+                '    else {',
+                '      const setA = Array.from(new Set(sigA.base.split(" ").filter(Boolean))).sort().join(" ");',
+                '      const setB = Array.from(new Set(sigB.base.split(" ").filter(Boolean))).sort().join(" ");',
+                '      if (setA && setA === setB) score = 90;',
+                '      else {',
+                '        const shorter = sigA.base.length <= sigB.base.length ? sigA.base : sigB.base;',
+                '        const longer = sigA.base.length <= sigB.base.length ? sigB.base : sigA.base;',
+                '        if (shorter.split(" ").length >= 2 && shorter.length >= 8 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.65) score = 75;',
+                '      }',
+                '    }',
+                '    if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) score += 10;',
+                '    if (score > best) best = score;',
+                '  }',
+                '  return best;',
+                '}',
+                '',
+                'function pickBestTmdbMovie(rawQuery, list) {',
+                '  if (!Array.isArray(list) || !list.length) return null;',
+                '  let bestMovie = null;',
+                '  let bestRank = -1;',
+                '  for (const m of list) {',
+                '    const baseScore = scoreTitleMatch(rawQuery, m);',
+                '    if (baseScore < 70) continue;',
+                '    const yearNum = Number((m.release_date || "").slice(0, 4)) || 0;',
+                '    const rank = baseScore * 100 + Math.min(5, Math.log10((m.vote_count || 0) + 1)) + Math.min(5, (m.popularity || 0) / 30) + (yearNum >= 2018 ? 3 : 0);',
+                '    if (rank > bestRank) { bestRank = rank; bestMovie = m; }',
+                '  }',
+                '  return bestMovie;',
+                '}',
+                '',
+                'function normalizeSerpShowtimes(serpData, targetDateIso, todayIso) {',
                 '  const blocks = Array.isArray(serpData.showtimes)',
                 '    ? serpData.showtimes',
                 '    : (serpData.knowledge_graph && Array.isArray(serpData.knowledge_graph.showtimes)',
                 '        ? serpData.knowledge_graph.showtimes',
                 '        : []);',
                 '  if (!blocks.length) return [];',
+                '',
+                '  const offset = diffDaysIso(todayIso, targetDateIso);',
+                '  const dayNum = String(Number(targetDateIso.slice(8, 10)));',
+                '',
+                '  let chosen = blocks.find(b => {',
+                '    const txt = ((b.day || "") + " " + (b.date || "")).toLowerCase();',
+                '    if (offset === 0 && /\\b(?:hoy|today)\\b/.test(txt)) return true;',
+                '    if (offset === 1 && /\\b(?:ma[nñ]ana|tomorrow)\\b/.test(txt)) return true;',
+                '    return new RegExp("(^|\\\\D)0?" + dayNum + "(\\\\D|$)").test(b.date || "");',
+                '  });',
+                '  if (!chosen && offset >= 0 && offset < blocks.length) chosen = blocks[offset];',
+                '  if (!chosen) return [];',
                 '',
                 '  const result = [];',
                 '  const pushMovie = (title, showingArr) => {',
@@ -2410,18 +2497,15 @@
                 '    if (showings.length > 0) result.push({ title, showings });',
                 '  };',
                 '',
-                '  for (const block of blocks) {',
-                '    if (Array.isArray(block.movies) && block.movies.length) {',
-                '      block.movies.forEach(m => pushMovie(m.name || m.title, m.showing));',
-                '    }',
-                '    if (Array.isArray(block.theaters) && block.theaters.length) {',
-                '      block.theaters.forEach(t => {',
-                '        if (Array.isArray(t.movies)) {',
-                '          t.movies.forEach(m => pushMovie(m.name || m.title, m.showing));',
-                '        }',
-                '      });',
-                '    }',
-                '    if (result.length > 0) break;',
+                '  if (Array.isArray(chosen.movies) && chosen.movies.length) {',
+                '    chosen.movies.forEach(m => pushMovie(m.name || m.title, m.showing));',
+                '  }',
+                '  if (Array.isArray(chosen.theaters) && chosen.theaters.length) {',
+                '    chosen.theaters.forEach(t => {',
+                '      if (Array.isArray(t.movies)) {',
+                '        t.movies.forEach(m => pushMovie(m.name || m.title, m.showing));',
+                '      }',
+                '    });',
                 '  }',
                 '  return result;',
                 '}',
@@ -2447,23 +2531,25 @@
                 '    const url = new URL(request.url);',
                 '    const path = url.pathname.replace(/\\/+$/, "") || "/";',
                 '    const forceRefresh = url.searchParams.get("refresh") === "1";',
+                '    const todayIso = getTodayKey();',
                 '',
                 '    try {',
                 '      if (path === "/api/health") {',
                 '        return jsonResponse({',
                 '          ok: true,',
                 '          workerVersion: WORKER_VERSION,',
+                '          supportsDates: true,',
                 '          hasTmdb: Boolean(env.TMDB_TOKEN),',
                 '          hasSerp: Boolean(env.SERPAPI_KEY),',
                 '          hasKv: Boolean(env.CACHE),',
                 '          hasSearch: Boolean(env.TMDB_TOKEN),',
-                '          date: getTodayKey()',
+                '          date: todayIso',
                 '        });',
                 '      }',
                 '',
                 '      if (path === "/api/movies") {',
                 '        if (!env.TMDB_TOKEN) return jsonResponse({ error: "Falta TMDB_TOKEN" }, 500);',
-                '        const kvKey = "movies:" + getTodayKey();',
+                '        const kvKey = "movies:" + todayIso;',
                 '        if (!forceRefresh && env.CACHE) {',
                 '          const cached = await env.CACHE.get(kvKey, "json");',
                 '          if (cached) return jsonResponse({ ...cached, source: "kv" });',
@@ -2488,13 +2574,21 @@
                 '      if (path === "/api/search") {',
                 '        const q = (url.searchParams.get("q") || "").trim();',
                 '        if (!q || !env.TMDB_TOKEN) return jsonResponse({ movie: null });',
-                '        const kvKey = "search:" + q.toLowerCase();',
+                '        const sig = parseTitleSignature(q);',
+                '        const kvKey = "search:v2:" + (sig.base || q.toLowerCase()) + ":" + sig.effInst + ":" + (sig.year || "");',
                 '        if (!forceRefresh && env.CACHE) {',
                 '          const cached = await env.CACHE.get(kvKey, "json");',
                 '          if (cached) return jsonResponse(cached);',
                 '        }',
-                '        const data = await tmdbRequest("/search/movie", { language: "es-ES", query: q, include_adult: "false" }, env.TMDB_TOKEN);',
-                '        const movie = Array.isArray(data.results) && data.results.length ? data.results[0] : null;',
+                '        const cleanQ = cleanTitleForSearch(q).replace(/\\(\\s*(?:19|20)\\d{2}\\s*\\)/g, "").trim() || q;',
+                '        const data = await tmdbRequest("/search/movie", { language: "es-ES", query: cleanQ, include_adult: "false" }, env.TMDB_TOKEN);',
+                '        let candidates = Array.isArray(data.results) ? data.results : [];',
+                '        let movie = pickBestTmdbMovie(q, candidates);',
+                '        if (!movie && sig.base && sig.base !== cleanQ.toLowerCase()) {',
+                '          const dataBase = await tmdbRequest("/search/movie", { language: "es-ES", query: sig.base, include_adult: "false" }, env.TMDB_TOKEN);',
+                '          candidates = candidates.concat(Array.isArray(dataBase.results) ? dataBase.results : []);',
+                '          movie = pickBestTmdbMovie(q, candidates);',
+                '        }',
                 '        const payload = { movie };',
                 '        if (env.CACHE && movie) await env.CACHE.put(kvKey, JSON.stringify(payload), { expirationTtl: 604800 });',
                 '        return jsonResponse(payload);',
@@ -2518,7 +2612,10 @@
                 '        const cinemaId = url.searchParams.get("cinema");',
                 '        const cinema = CINEMA_CONFIG[cinemaId];',
                 '        if (!cinema) return jsonResponse({ error: "Cine no válido." }, 400);',
-                '        const kvKey = "showtimes:v3:" + getTodayKey() + ":" + cinemaId;',
+                '',
+                '        const rawDate = (url.searchParams.get("date") || "").trim();',
+                '        const targetDate = /^\\d{4}-\\d{2}-\\d{2}$/.test(rawDate) ? rawDate : todayIso;',
+                '        const kvKey = "showtimes:v4:" + targetDate + ":" + cinemaId;',
                 '        if (!forceRefresh && env.CACHE) {',
                 '          const cached = await env.CACHE.get(kvKey, "json");',
                 '          if (cached && Array.isArray(cached.movies) && cached.movies.length > 0) {',
@@ -2528,35 +2625,59 @@
                 '',
                 '        let movies = [];',
                 '        let provider = "";',
+                '        let availableDays = [];',
                 '        const attempts = [];',
                 '',
-                '        // 1. Fuente principal: Publicine.net (gratis, sin cuota SerpApi, cubre los 4 cines)',
+                '        // 1. Fuente principal: Publicine.net (descubre dinámicamente el enlace de cada día)',
                 '        if (cinema.publicineUrl) {',
                 '          try {',
-                '            const res = await fetch(cinema.publicineUrl, { headers: FETCH_HEADERS });',
-                '            const html = res.ok ? await readHtmlWithCharset(res) : "";',
-                '            const parsed = html ? parsePublicineHtml(html) : [];',
-                '            attempts.push({ provider: "publicine", status: res.status, htmlLen: html.length, count: parsed.length });',
-                '            if (parsed.length > 0) { movies = parsed; provider = "publicine"; }',
+                '            const baseRes = await fetch(cinema.publicineUrl, { headers: FETCH_HEADERS });',
+                '            const baseHtml = baseRes.ok ? await readHtmlWithCharset(baseRes) : "";',
+                '            const dayUrls = baseHtml ? extractPublicineDayUrls(baseHtml, cinema.publicineUrl, todayIso) : {};',
+                '            availableDays = Object.keys(dayUrls).sort();',
+                '',
+                '            if (targetDate === todayIso) {',
+                '              const parsed = baseHtml ? parsePublicineHtml(baseHtml) : [];',
+                '              attempts.push({ provider: "publicine", date: targetDate, status: baseRes.status, count: parsed.length, discoveredDays: availableDays });',
+                '              if (parsed.length > 0) { movies = parsed; provider = "publicine"; }',
+                '            } else if (dayUrls[targetDate]) {',
+                '              const targetUrl = dayUrls[targetDate];',
+                '              let dayHtml = "";',
+                '              let dayStatus = 200;',
+                '              if (targetUrl.startsWith("#")) {',
+                '                const frag = targetUrl.slice(1).replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&");',
+                '                const mSec = baseHtml.match(new RegExp("id=[\\"\']" + frag + "[\\"\'][\\\\s\\\\S]{0,60000}", "i"));',
+                '                dayHtml = mSec ? mSec[0] : "";',
+                '              } else {',
+                '                const dayRes = await fetch(targetUrl, { headers: FETCH_HEADERS });',
+                '                dayStatus = dayRes.status;',
+                '                dayHtml = dayRes.ok ? await readHtmlWithCharset(dayRes) : "";',
+                '              }',
+                '              const parsed = dayHtml ? parsePublicineHtml(dayHtml) : [];',
+                '              attempts.push({ provider: "publicine", date: targetDate, url: targetUrl, status: dayStatus, count: parsed.length, discoveredDays: availableDays });',
+                '              if (parsed.length > 0) { movies = parsed; provider = "publicine"; }',
+                '            } else {',
+                '              attempts.push({ provider: "publicine", date: targetDate, note: "Día no publicado en Publicine aún", discoveredDays: availableDays });',
+                '            }',
                 '          } catch (e) {',
-                '            attempts.push({ provider: "publicine", error: e.message });',
+                '            attempts.push({ provider: "publicine", date: targetDate, error: e.message });',
                 '          }',
                 '        }',
                 '',
-                '        // 2. Respaldo directo: Cinerama.es (especialmente para Yelmo Westfield La Maquinista)',
+                '        // 2. Respaldo directo: Cinerama.es (incluye varios días en la misma página)',
                 '        if (movies.length === 0 && cinema.cineramaUrl) {',
                 '          try {',
                 '            const res = await fetch(cinema.cineramaUrl, { headers: FETCH_HEADERS });',
                 '            const html = res.ok ? await readHtmlWithCharset(res) : "";',
-                '            const parsed = html ? parseCineramaHtml(html) : [];',
-                '            attempts.push({ provider: "cinerama", status: res.status, htmlLen: html.length, count: parsed.length });',
+                '            const parsed = html ? parseCineramaHtml(html, targetDate, todayIso) : [];',
+                '            attempts.push({ provider: "cinerama", date: targetDate, status: res.status, count: parsed.length });',
                 '            if (parsed.length > 0) { movies = parsed; provider = "cinerama"; }',
                 '          } catch (e) {',
-                '            attempts.push({ provider: "cinerama", error: e.message });',
+                '            attempts.push({ provider: "cinerama", date: targetDate, error: e.message });',
                 '          }',
                 '        }',
                 '',
-                '        // 3. Respaldo SerpApi (si está configurado SERPAPI_KEY)',
+                '        // 3. Respaldo SerpApi (selecciona el bloque del día pedido)',
                 '        if (movies.length === 0 && env.SERPAPI_KEY && Array.isArray(cinema.queries)) {',
                 '          for (const q of cinema.queries) {',
                 '            try {',
@@ -2565,8 +2686,8 @@
                 '                attempts.push({ provider: "serpapi", q, error: serpData.error });',
                 '                break;',
                 '              }',
-                '              const parsed = normalizeSerpShowtimes(serpData);',
-                '              attempts.push({ provider: "serpapi", q, count: parsed.length, keys: Object.keys(serpData).slice(0, 8) });',
+                '              const parsed = normalizeSerpShowtimes(serpData, targetDate, todayIso);',
+                '              attempts.push({ provider: "serpapi", q, date: targetDate, count: parsed.length });',
                 '              if (parsed.length > 0) { movies = parsed; provider = "serpapi"; break; }',
                 '            } catch (e) {',
                 '              attempts.push({ provider: "serpapi", q, error: e.message });',
@@ -2574,8 +2695,8 @@
                 '          }',
                 '        }',
                 '',
-                '        const diagnostic = movies.length === 0 ? { workerVersion: WORKER_VERSION, attempts } : null;',
-                '        const payload = { cinemaId, movies, provider, diagnostic };',
+                '        const diagnostic = movies.length === 0 ? { workerVersion: WORKER_VERSION, targetDate, attempts } : null;',
+                '        const payload = { cinemaId, date: targetDate, movies, availableDays, provider, diagnostic };',
                 '        if (env.CACHE && movies.length > 0) {',
                 '          await env.CACHE.put(kvKey, JSON.stringify(payload), { expirationTtl: 43200 });',
                 '        }',
@@ -2626,9 +2747,12 @@
                ESTADO GLOBAL DE LA APLICACIÓN
                ================================================================= */
             const state = {
-                activeTab: 'movies',             // 'movies' | 'cinemas'
-                moviesMode: 'my_cinemas',        // 'my_cinemas' | 'spain'
-                moviesCinemaFilter: 'all',       // 'all' | cinemaId
+                activeTab: 'movies',
+                selectedDate: '',
+                upcomingDays: [],
+
+                moviesMode: 'my_cinemas',
+                moviesCinemaFilter: 'all',
                 moviesSearch: '',
                 moviesVoseOnly: false,
                 moviesRating7: false,
@@ -2636,26 +2760,26 @@
                 moviesGenre: 'all',
                 dismissedUnmatchedNotice: false,
 
-                selectedCinema: 'all',           // 'all' | cinemaId
+                selectedCinema: 'all',
                 cinemasSearch: '',
-                cinemasFormat: 'all',            // 'all' | 'vose' | 'special'
+                cinemasFormat: 'all',
 
                 workerUrl: DEFAULT_WORKER_URL,
                 tmdbToken: '',
                 autoLoadShowtimes: true,
                 health: null,
-                healthStatus: 'warn',            // 'ok' | 'warn' | 'err'
+                healthStatus: 'warn',
 
                 genresMap: {},
                 movies: [],
                 moviesLoading: false,
                 moviesError: null,
 
-                cinemaData: {},                  // { [cinemaId]: { movies, source, diagnostic, loadedAt } }
-                cinemaLoading: {},               // { [cinemaId]: boolean }
-                cinemaErrors: {},                // { [cinemaId]: string }
+                cinemaData: {},
+                cinemaLoading: {},
+                cinemaErrors: {},
 
-                lookupCache: {},                 // { [normKey]: tmdbMovie | null }
+                lookupCache: {},
                 lookupInFlight: new Set(),
 
                 activeDetailItem: null,
@@ -2665,7 +2789,7 @@
             const el = {};
 
             /* =================================================================
-               UTILIDADES GENERALES Y NORMALIZACIÓN DE TÍTULOS
+               UTILIDADES GENERALES, FECHAS Y NORMALIZACIÓN DE TÍTULOS
                ================================================================= */
             function getTodayISO() {
                 const d = new Date();
@@ -2673,6 +2797,73 @@
                 const mm = String(d.getMonth() + 1).padStart(2, '0');
                 const dd = String(d.getDate()).padStart(2, '0');
                 return `${yyyy}-${mm}-${dd}`;
+            }
+
+            function buildUpcomingDays(count) {
+                const days = [];
+                const base = new Date();
+                base.setHours(12, 0, 0, 0);
+
+                for (let i = 0; i < (count || 7); i++) {
+                    const d = new Date(base.getTime());
+                    d.setDate(base.getDate() + i);
+                    const yyyy = d.getFullYear();
+                    const mm = String(d.getMonth() + 1).padStart(2, '0');
+                    const dd = String(d.getDate()).padStart(2, '0');
+                    const iso = `${yyyy}-${mm}-${dd}`;
+
+                    let weekdayLabel = '';
+                    let shortMonth = '';
+                    try {
+                        weekdayLabel = new Intl.DateTimeFormat('es-ES', { weekday: 'short' }).format(d).replace(/\./g, '');
+                        weekdayLabel = weekdayLabel.charAt(0).toUpperCase() + weekdayLabel.slice(1);
+                        shortMonth = new Intl.DateTimeFormat('es-ES', { month: 'short' }).format(d).replace(/\./g, '');
+                    } catch (e) {
+                        weekdayLabel = iso.slice(5);
+                    }
+
+                    const label = i === 0 ? 'Hoy' : (i === 1 ? 'Mañana' : weekdayLabel);
+                    const numLabel = `${d.getDate()} ${shortMonth}`.trim();
+                    const phrase = i === 0 ? 'hoy' : (i === 1 ? 'mañana' : `el ${weekdayLabel.toLowerCase()} ${d.getDate()} ${shortMonth}`.trim());
+
+                    days.push({ iso, offset: i, label, numLabel, shortLabel: `${label} ${d.getDate()}`, phrase });
+                }
+                return days;
+            }
+
+            function getSelectedDayObj() {
+                return state.upcomingDays.find(d => d.iso === state.selectedDate) || state.upcomingDays[0] || {
+                    iso: getTodayISO(),
+                    offset: 0,
+                    label: 'Hoy',
+                    numLabel: '',
+                    shortLabel: 'Hoy',
+                    phrase: 'hoy'
+                };
+            }
+
+            function isTodaySelected() {
+                return state.selectedDate === getTodayISO();
+            }
+
+            function getCinemaDataKey(cinemaId, dateIso) {
+                return `${dateIso || state.selectedDate}:${cinemaId}`;
+            }
+
+            function getCinemaCacheKey(cinemaId, dateIso) {
+                return `ce_showtimes_${dateIso || state.selectedDate}_${cinemaId}`;
+            }
+
+            function getCinemaRecord(cinemaId, dateIso) {
+                return state.cinemaData[getCinemaDataKey(cinemaId, dateIso)] || null;
+            }
+
+            function isCinemaLoading(cinemaId, dateIso) {
+                return Boolean(state.cinemaLoading[getCinemaDataKey(cinemaId, dateIso)]);
+            }
+
+            function getCinemaError(cinemaId, dateIso) {
+                return state.cinemaErrors[getCinemaDataKey(cinemaId, dateIso)] || '';
             }
 
             function formatShortHeaderDate() {
@@ -2696,10 +2887,6 @@
                 return trimmed;
             }
 
-            function getCinemaCacheKey(cinemaId) {
-                return `ce_showtimes_${getTodayISO()}_${cinemaId}`;
-            }
-
             function escapeHtml(str) {
                 return String(str == null ? '' : str)
                     .replace(/&/g, '&amp;')
@@ -2711,11 +2898,153 @@
 
             function cleanTitleForSearch(raw) {
                 return String(raw || '')
+                    .replace(/^\s*(?:reestreno|preestreno|ciclo)\s*(?:[:\-–]\s*|\s+)/i, '')
+                    .replace(/^\s*estreno\s*[:\-–]\s*/i, '')
                     .replace(/\((?:vose|vos|vo|ve|esp|cat|catal[aà]|castellano|3d|2d|imax|isense|atmos|dolby|4de|ice|screenx|subtitulada|doblada|estreno|reestreno|digital)[^)]*\)/gi, ' ')
                     .replace(/\[[^\]]*\]/g, ' ')
                     .replace(/\b(?:vose|vos|imax|isense|atmos|4de|screenx|3d|dolby\s*atmos)\b/gi, ' ')
                     .replace(/\s+/g, ' ')
                     .trim();
+            }
+
+            // Extrae firma canónica separando entregas (1, 2, 3...) y año para no mezclar secuelas ni reestrenos
+            function parseTitleSignature(raw) {
+                const cleaned = cleanTitleForSearch(raw);
+                const yearMatch = cleaned.match(/\(\s*((?:19|20)\d{2})\s*\)|\b((?:19|20)\d{2})\s*$/);
+                const year = yearMatch ? (yearMatch[1] || yearMatch[2] || '') : '';
+                const withoutYear = yearMatch ? cleaned.replace(yearMatch[0], ' ') : cleaned;
+
+                const norm = withoutYear
+                    .toLowerCase()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .replace(/\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\s+(?:uno|una|un|one|primera|first|i|1)\b/g, 'parte 1')
+                    .replace(/\b(?:primera|un|una)\s+part\b/g, 'parte 1')
+                    .replace(/\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\s+(?:dos|dues|two|segunda|segona|second|ii|2)\b/g, 'parte 2')
+                    .replace(/\b(?:segona|dos|dues)\s+part\b/g, 'parte 2')
+                    .replace(/\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\s+(?:tres|three|tercera|third|iii|3)\b/g, 'parte 3')
+                    .replace(/\b(?:tercera|tres)\s+part\b/g, 'parte 3')
+                    .replace(/\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\s+(?:cuatro|quatre|four|cuarta|quarta|fourth|iv|4)\b/g, 'parte 4')
+                    .replace(/\b(?:part|parte|cap(?:itulo)?|chapter|vol(?:umen)?|episodio|episode)\s+(?:cinco|cinc|five|quinta|cinquena|fifth|v|5)\b/g, 'parte 5')
+                    .replace(/\biv\b/g, '4')
+                    .replace(/\biii\b/g, '3')
+                    .replace(/\bii\b/g, '2')
+                    .replace(/[^a-z0-9\s]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                let installment = '';
+                let base = norm;
+
+                const explicitPart = norm.match(/\bparte\s+([1-9])\b/);
+                if (explicitPart) {
+                    installment = explicitPart[1];
+                    base = norm.replace(/\bparte\s+[1-9]\b/, ' ').replace(/\s+/g, ' ').trim();
+                } else {
+                    const trailingNum = norm.match(/^(.+?)\s+([2-9])$/);
+                    if (trailingNum && trailingNum[1].length >= 2) {
+                        installment = trailingNum[2];
+                        base = trailingNum[1].trim();
+                    }
+                }
+
+                const otherNums = (base.match(/\b\d+\b/g) || []).join(',');
+                const effInst = installment || '1';
+                const canonicalKey = base
+                    + (effInst !== '1' ? ` #${effInst}` : '')
+                    + (year ? ` @${year}` : '');
+
+                return { norm, base, installment, effInst, otherNums, year, canonicalKey };
+            }
+
+            function normalizeTitleKey(raw) {
+                return parseTitleSignature(raw).canonicalKey;
+            }
+
+            function scoreTitleMatch(rawCinemaTitle, tmdbMovie) {
+                if (!tmdbMovie) return 0;
+                const sigA = parseTitleSignature(rawCinemaTitle);
+                if (!sigA.norm) return 0;
+
+                const tmdbYear = (tmdbMovie.release_date || '').slice(0, 4);
+                if (sigA.year && tmdbYear && Math.abs(Number(sigA.year) - Number(tmdbYear)) > 1) {
+                    return 0;
+                }
+
+                const candidates = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);
+                let best = 0;
+
+                for (const candRaw of candidates) {
+                    const sigB = parseTitleSignature(candRaw);
+                    if (!sigB.norm) continue;
+
+                    // Rechazo estricto si cambia el número de entrega (Dune 1 vs 2 vs 3) o números del título
+                    if (sigA.effInst !== sigB.effInst) continue;
+                    if (sigA.otherNums !== sigB.otherNums) continue;
+
+                    let score = 0;
+                    if (sigA.norm === sigB.norm) {
+                        score = 100;
+                    } else if (sigA.base && sigA.base === sigB.base) {
+                        score = 95;
+                    } else {
+                        const setA = Array.from(new Set(sigA.base.split(' ').filter(Boolean))).sort().join(' ');
+                        const setB = Array.from(new Set(sigB.base.split(' ').filter(Boolean))).sort().join(' ');
+                        if (setA && setA === setB) {
+                            score = 90;
+                        } else {
+                            const shorter = sigA.base.length <= sigB.base.length ? sigA.base : sigB.base;
+                            const longer = sigA.base.length <= sigB.base.length ? sigB.base : sigA.base;
+                            const shortWords = shorter.split(' ').filter(Boolean);
+                            // Solo permitir coincidencia parcial con títulos de >= 2 palabras (nunca una sola palabra como "Dune")
+                            if (shortWords.length >= 2 && shorter.length >= 8 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.65) {
+                                score = 75;
+                            }
+                        }
+                    }
+
+                    if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) {
+                        score += 10;
+                    }
+                    if (score > best) best = score;
+                }
+
+                return best;
+            }
+
+            function pickBestTmdbCandidate(rawTitle, list) {
+                if (!Array.isArray(list) || !list.length) return null;
+                let bestMovie = null;
+                let bestRank = -1;
+
+                for (const m of list) {
+                    const baseScore = scoreTitleMatch(rawTitle, m);
+                    if (baseScore < 70) continue;
+                    const yearNum = Number((m.release_date || '').slice(0, 4)) || 0;
+                    const voteBonus = Math.min(5, Math.log10((m.vote_count || 0) + 1));
+                    const popBonus = Math.min(5, (m.popularity || 0) / 30);
+                    const recencyBonus = yearNum >= 2018 ? 3 : 0;
+                    const rank = baseScore * 100 + voteBonus + popBonus + recencyBonus;
+                    if (rank > bestRank) {
+                        bestRank = rank;
+                        bestMovie = m;
+                    }
+                }
+                return bestMovie;
+            }
+
+            function findBestTmdbMatch(rawTitle) {
+                const sig = parseTitleSignature(rawTitle);
+                if (!sig.canonicalKey) return null;
+
+                if (Object.prototype.hasOwnProperty.call(state.lookupCache, sig.canonicalKey)) {
+                    const cached = state.lookupCache[sig.canonicalKey];
+                    if (cached && scoreTitleMatch(rawTitle, cached) >= 70) {
+                        return cached;
+                    }
+                }
+
+                return pickBestTmdbCandidate(rawTitle, state.movies);
             }
 
             function normalizeTitleKey(raw) {
@@ -2740,13 +3069,11 @@
                 const key = normalizeTitleKey(rawTitle);
                 if (!key) return null;
 
-                // 1. Buscar en caché de lookups /api/search
                 if (Object.prototype.hasOwnProperty.call(state.lookupCache, key)) {
                     const cached = state.lookupCache[key];
                     if (cached) return cached;
                 }
 
-                // 2. Buscar en cartelera TMDB cargada
                 const keyNums = extractNumbers(key);
                 let partialMatch = null;
 
@@ -2799,13 +3126,11 @@
                     ctx.fillStyle = '#0a0a0b';
                     ctx.fillRect(0, 0, size, size);
 
-                    // Marco fino dorado
                     const pad = Math.round(size * 0.11);
                     ctx.strokeStyle = 'rgba(217, 161, 74, 0.45)';
                     ctx.lineWidth = Math.max(2, Math.round(size * 0.018));
                     ctx.strokeRect(pad, pad, size - pad * 2, size - pad * 2);
 
-                    // Monograma tipográfico "C."
                     ctx.fillStyle = '#f2efe9';
                     ctx.font = `500 ${Math.round(size * 0.54)}px Georgia, serif`;
                     ctx.textAlign = 'center';
@@ -2938,6 +3263,9 @@
                 el.subtleBarText = document.getElementById('subtle-bar-text');
                 el.subtleBarAction = document.getElementById('subtle-bar-action');
 
+                el.dateBar = document.getElementById('date-bar');
+                el.dateStrip = document.getElementById('date-strip');
+
                 el.viewMovies = document.getElementById('view-movies');
                 el.modeMyCinemas = document.getElementById('mode-my-cinemas');
                 el.modeSpain = document.getElementById('mode-spain');
@@ -2986,6 +3314,7 @@
                 el.btnDetailTrailer = document.getElementById('btn-detail-trailer');
                 el.linkDetailYt = document.getElementById('link-detail-yt');
                 el.detailTrailerBox = document.getElementById('detail-trailer-box');
+                el.detailShowtimesLabel = document.getElementById('detail-showtimes-label');
                 el.detailShowtimesContent = document.getElementById('detail-showtimes-content');
 
                 el.settingsModal = document.getElementById('settings-modal');
@@ -3022,25 +3351,30 @@
                 state.autoLoadShowtimes = storedAuto === null ? true : storedAuto !== 'false';
             }
 
-            function hydrateShowtimesFromLocalStorage() {
+            function hydrateShowtimesForDate(dateIso) {
+                const d = dateIso || state.selectedDate;
                 MY_CINEMAS.forEach(c => {
-                    const raw = safeGet(getCinemaCacheKey(c.id));
+                    const memKey = getCinemaDataKey(c.id, d);
+                    if (state.cinemaData[memKey] && state.cinemaData[memKey].movies.length > 0) return;
+
+                    const raw = safeGet(getCinemaCacheKey(c.id, d));
                     if (!raw) return;
                     try {
                         const parsed = JSON.parse(raw);
                         if (parsed && Array.isArray(parsed.movies) && parsed.movies.length > 0) {
-                            state.cinemaData[c.id] = {
+                            state.cinemaData[memKey] = {
                                 movies: parsed.movies,
+                                date: d,
                                 source: 'local',
                                 originSource: parsed.source || 'kv',
                                 diagnostic: parsed.diagnostic || null,
                                 loadedAt: parsed.loadedAt || new Date().toISOString()
                             };
                         } else {
-                            safeRemove(getCinemaCacheKey(c.id));
+                            safeRemove(getCinemaCacheKey(c.id, d));
                         }
                     } catch (e) {
-                        safeRemove(getCinemaCacheKey(c.id));
+                        safeRemove(getCinemaCacheKey(c.id, d));
                     }
                 });
             }
@@ -3048,15 +3382,22 @@
             function hydrateLookupsFromLocalStorage() {
                 try {
                     const now = Date.now();
+                    const staleKeys = [];
                     for (let i = 0; i < window.localStorage.length; i++) {
                         const k = window.localStorage.key(i);
-                        if (!k || !k.startsWith('ce_lookup_')) continue;
-                        const normKey = k.slice('ce_lookup_'.length);
+                        if (!k) continue;
+                        if (k.startsWith('ce_lookup_') && !k.startsWith(LOOKUP_PREFIX)) {
+                            staleKeys.push(k);
+                            continue;
+                        }
+                        if (!k.startsWith(LOOKUP_PREFIX)) continue;
+                        const canonKey = k.slice(LOOKUP_PREFIX.length);
                         const parsed = JSON.parse(window.localStorage.getItem(k) || 'null');
                         if (parsed && parsed.ts && (now - parsed.ts) < LOOKUP_TTL_MS) {
-                            state.lookupCache[normKey] = parsed.movie || null;
+                            state.lookupCache[canonKey] = parsed.movie || null;
                         }
                     }
+                    staleKeys.forEach(k => safeRemove(k));
                 } catch (e) {
                     // Ignorar si localStorage no es enumerable
                 }
@@ -3127,11 +3468,10 @@
                     setHealthBadge(el.healthKv, '—', '');
                     setHealthBadge(el.healthSearch, state.tmdbToken ? 'Directo' : '—', state.tmdbToken ? 'warn' : '');
                     if (el.settingsHealthNote) {
-                        const ver = data.workerVersion ? ` · v${data.workerVersion}` : ' · versión antigua (actualiza a v3)';
-                        el.settingsHealthNote.textContent = allOk
-                            ? `Conectado a ${state.workerUrl}${ver}`
-                            : `Worker conectado${ver}. Revisa secretos o actualiza a v3.`;
-                        el.settingsHealthNote.className = 'inline-status ' + (data.workerVersion ? 'ok' : 'warn');
+                        el.settingsHealthNote.textContent = state.tmdbToken
+                            ? 'Usando TMDB directo sin Worker (horarios de cines desactivados).'
+                            : 'Introduce la URL de tu Cloudflare Worker para activar cartelera y horarios.';
+                        el.settingsHealthNote.className = 'inline-status warn';
                     }
                     return null;
                 }
@@ -3144,20 +3484,21 @@
                 try {
                     const data = await fetchJsonWithTimeout(`${state.workerUrl}/api/health`, {}, 10000);
                     state.health = data;
-                    const allOk = Boolean(data.ok && data.hasTmdb && data.hasSerp);
+                    const allOk = Boolean(data.ok && data.hasTmdb);
                     state.healthStatus = allOk ? 'ok' : (data.ok ? 'warn' : 'err');
                     updateStatusDots();
 
                     setHealthBadge(el.healthTmdb, data.hasTmdb ? 'Activo' : 'Falta secreto', data.hasTmdb ? 'ok' : 'err');
-                    setHealthBadge(el.healthSerp, data.hasSerp ? 'Activo' : 'Falta secreto', data.hasSerp ? 'ok' : 'err');
+                    setHealthBadge(el.healthSerp, data.hasSerp ? 'Respaldo activo' : 'Opcional', data.hasSerp ? 'ok' : 'warn');
                     setHealthBadge(el.healthKv, data.hasKv ? 'Activa (12h)' : 'Sin KV', data.hasKv ? 'ok' : 'warn');
                     setHealthBadge(el.healthSearch, data.hasSearch ? 'Disponible' : 'Actualizar worker', data.hasSearch ? 'ok' : 'warn');
 
                     if (el.settingsHealthNote) {
-                        el.settingsHealthNote.textContent = allOk
-                            ? `Conectado a ${state.workerUrl} (${data.date || getTodayISO()})`
-                            : 'Worker conectado, pero faltan secretos o /api/search en Cloudflare.';
-                        el.settingsHealthNote.className = 'inline-status ' + (allOk ? 'ok' : 'warn');
+                        const ver = data.workerVersion ? `v${data.workerVersion}` : 'versión anterior';
+                        el.settingsHealthNote.textContent = data.supportsDates
+                            ? `Conectado a ${state.workerUrl} (${ver} · multi-día activo)`
+                            : `Conectado (${ver}). Actualiza a worker.js v4 abajo para consultar otros días de la semana.`;
+                        el.settingsHealthNote.className = 'inline-status ' + (data.supportsDates ? 'ok' : 'warn');
                     }
                     showSubtleBar('');
                     return data;
@@ -3165,15 +3506,15 @@
                     state.health = null;
                     state.healthStatus = 'err';
                     updateStatusDots();
-                    setHealthBadge(el.healthTmdb, 'Error', 'err');
-                    setHealthBadge(el.healthSerp, 'Error', 'err');
-                    setHealthBadge(el.healthKv, 'Error', 'err');
-                    setHealthBadge(el.healthSearch, 'Error', 'err');
+                    setHealthBadge(el.healthTmdb, 'Sin conexión', 'err');
+                    setHealthBadge(el.healthSerp, 'Sin conexión', 'err');
+                    setHealthBadge(el.healthKv, '—', '');
+                    setHealthBadge(el.healthSearch, '—', '');
                     if (el.settingsHealthNote) {
-                        el.settingsHealthNote.textContent = `No se pudo contactar con el Worker: ${err.message}`;
+                        el.settingsHealthNote.textContent = `No se pudo conectar con ${state.workerUrl}: ${err.message || 'error de red'}`;
                         el.settingsHealthNote.className = 'inline-status err';
                     }
-                    showSubtleBar(`No se pudo conectar con ${state.workerUrl}. Revisa tu conexión o los ajustes.`);
+                    showSubtleBar('No se pudo contactar con tu Cloudflare Worker. Revisa la URL en Ajustes.');
                     return null;
                 }
             }
@@ -3238,56 +3579,62 @@
                 }
             }
 
-            async function fetchSingleCinema(cinemaId, forceRefresh) {
+            async function fetchSingleCinema(cinemaId, forceRefresh, targetDate) {
+                const dateIso = targetDate || state.selectedDate;
+                const memKey = getCinemaDataKey(cinemaId, dateIso);
+
                 if (!state.workerUrl) {
-                    state.cinemaErrors[cinemaId] = 'Configura tu Cloudflare Worker en Ajustes para consultar horarios.';
+                    state.cinemaErrors[memKey] = 'Configura tu Cloudflare Worker en Ajustes para consultar horarios.';
                     renderAllViews();
                     return;
                 }
 
-                if (!forceRefresh && state.cinemaData[cinemaId] && state.cinemaData[cinemaId].movies.length > 0) {
+                if (!forceRefresh && state.cinemaData[memKey] && state.cinemaData[memKey].movies.length > 0) {
                     return;
                 }
 
-                state.cinemaLoading[cinemaId] = true;
-                delete state.cinemaErrors[cinemaId];
+                state.cinemaLoading[memKey] = true;
+                delete state.cinemaErrors[memKey];
                 updateSyncIndicators();
                 renderAllViews();
 
                 try {
                     const qs = forceRefresh ? '&refresh=1' : '';
                     const payload = await fetchJsonWithTimeout(
-                        `${state.workerUrl}/api/showtimes?cinema=${encodeURIComponent(cinemaId)}${qs}`,
+                        `${state.workerUrl}/api/showtimes?cinema=${encodeURIComponent(cinemaId)}&date=${encodeURIComponent(dateIso)}${qs}`,
                         {},
                         25000
                     );
                     const record = {
                         movies: Array.isArray(payload.movies) ? payload.movies : [],
+                        date: payload.date || dateIso,
+                        availableDays: Array.isArray(payload.availableDays) ? payload.availableDays : [],
                         source: payload.source || 'live',
                         diagnostic: payload.diagnostic || null,
                         loadedAt: new Date().toISOString()
                     };
-                    state.cinemaData[cinemaId] = record;
+                    state.cinemaData[memKey] = record;
                     if (record.movies.length > 0) {
-                        safeSet(getCinemaCacheKey(cinemaId), JSON.stringify(record));
+                        safeSet(getCinemaCacheKey(cinemaId, dateIso), JSON.stringify(record));
                     } else {
-                        safeRemove(getCinemaCacheKey(cinemaId));
+                        safeRemove(getCinemaCacheKey(cinemaId, dateIso));
                     }
                 } catch (err) {
-                    state.cinemaErrors[cinemaId] = err.message || 'No se pudieron obtener los horarios';
+                    state.cinemaErrors[memKey] = err.message || 'No se pudieron obtener los horarios';
                 } finally {
-                    state.cinemaLoading[cinemaId] = false;
+                    state.cinemaLoading[memKey] = false;
                     updateSyncIndicators();
                     renderAllViews();
                     enrichUnmatchedMovies();
                 }
             }
 
-            async function loadCinemasProgressively(forceRefresh) {
+            async function loadCinemasProgressively(forceRefresh, targetDate) {
                 if (!state.workerUrl) return;
+                const dateIso = targetDate || state.selectedDate;
                 const targets = MY_CINEMAS.filter(c => {
                     if (forceRefresh) return true;
-                    const existing = state.cinemaData[c.id];
+                    const existing = getCinemaRecord(c.id, dateIso);
                     return !(existing && existing.movies && existing.movies.length > 0);
                 });
                 if (!targets.length) {
@@ -3296,10 +3643,28 @@
                     return;
                 }
 
-                // Cargar de 2 en 2 para equilibrio entre velocidad y estabilidad
                 for (let i = 0; i < targets.length; i += 2) {
                     const batch = targets.slice(i, i + 2);
-                    await Promise.all(batch.map(c => fetchSingleCinema(c.id, forceRefresh)));
+                    await Promise.all(batch.map(c => fetchSingleCinema(c.id, forceRefresh, dateIso)));
+                }
+            }
+
+            function selectDate(dateIso) {
+                if (!dateIso || dateIso === state.selectedDate) return;
+                state.selectedDate = dateIso;
+                hydrateShowtimesForDate(dateIso);
+
+                if (!isTodaySelected() && state.workerUrl && state.health && !state.health.supportsDates) {
+                    showSubtleBar('Tu Cloudflare Worker aún no tiene soporte multi-día. Copia y despliega worker.js v4 en Ajustes para ver otros días.');
+                } else if (state.health && state.health.ok) {
+                    showSubtleBar('');
+                }
+
+                updateSyncIndicators();
+                renderAllViews();
+
+                if (state.workerUrl) {
+                    loadCinemasProgressively(false, dateIso);
                 }
             }
 
@@ -3309,55 +3674,75 @@
                 if (!canUseWorkerSearch && !canUseDirectTmdb) return;
 
                 const catalog = buildUnifiedCinemaCatalog();
-                const pending = catalog.filter(item => !item.tmdb && !state.lookupInFlight.has(item.normKey) && !Object.prototype.hasOwnProperty.call(state.lookupCache, item.normKey));
+                const pending = catalog.filter(item =>
+                    !item.tmdb &&
+                    !state.lookupInFlight.has(item.canonicalKey) &&
+                    !Object.prototype.hasOwnProperty.call(state.lookupCache, item.canonicalKey)
+                );
                 if (!pending.length) return;
 
                 const slice = pending.slice(0, 12);
                 for (const item of slice) {
-                    state.lookupInFlight.add(item.normKey);
-                    const q = cleanTitleForSearch(item.title);
+                    state.lookupInFlight.add(item.canonicalKey);
+                    const q = cleanTitleForSearch(item.rawTitle || item.title);
+                    const sig = parseTitleSignature(item.rawTitle || item.title);
                     try {
                         let found = null;
                         if (canUseWorkerSearch) {
                             const res = await fetchJsonWithTimeout(`${state.workerUrl}/api/search?q=${encodeURIComponent(q)}`, {}, 10000);
-                            found = res && res.movie ? res.movie : null;
+                            const candidate = res && res.movie ? res.movie : null;
+                            if (candidate && scoreTitleMatch(item.rawTitle || item.title, candidate) >= 70) {
+                                found = candidate;
+                            }
                         } else if (canUseDirectTmdb) {
-                            const res = await directTmdbRequest('/search/movie', { language: 'es-ES', query: q, include_adult: 'false' });
-                            found = Array.isArray(res.results) && res.results.length ? res.results[0] : null;
+                            const cleanQ = q.replace(/\(\s*(?:19|20)\d{2}\s*\)/g, '').trim() || q;
+                            const res = await directTmdbRequest('/search/movie', { language: 'es-ES', query: cleanQ, include_adult: 'false' });
+                            let list = Array.isArray(res.results) ? res.results : [];
+                            found = pickBestTmdbCandidate(item.rawTitle || item.title, list);
+                            if (!found && sig.base && sig.base !== cleanQ.toLowerCase()) {
+                                const resBase = await directTmdbRequest('/search/movie', { language: 'es-ES', query: sig.base, include_adult: 'false' });
+                                list = list.concat(Array.isArray(resBase.results) ? resBase.results : []);
+                                found = pickBestTmdbCandidate(item.rawTitle || item.title, list);
+                            }
                         }
-                        state.lookupCache[item.normKey] = found;
-                        safeSet('ce_lookup_' + item.normKey, JSON.stringify({ ts: Date.now(), movie: found }));
-                        if (found) renderAllViews();
+                        if (found) {
+                            state.lookupCache[item.canonicalKey] = found;
+                            safeSet(LOOKUP_PREFIX + item.canonicalKey, JSON.stringify({ ts: Date.now(), movie: found }));
+                            renderAllViews();
+                        } else {
+                            state.lookupCache[item.canonicalKey] = null;
+                        }
                     } catch (e) {
                         // No guardar error permanente
                     } finally {
-                        state.lookupInFlight.delete(item.normKey);
+                        state.lookupInFlight.delete(item.canonicalKey);
                     }
                 }
             }
 
             /* =================================================================
-               CATÁLOGO UNIFICADO DE PELÍCULAS EN MIS 4 CINES
+               CATÁLOGO UNIFICADO DE PELÍCULAS EN MIS 4 CINES (POR DÍA)
                ================================================================= */
-            function buildUnifiedCinemaCatalog() {
+            function buildUnifiedCinemaCatalog(dateIso) {
+                const d = dateIso || state.selectedDate;
                 const byKey = new Map();
 
                 MY_CINEMAS.forEach(cinema => {
-                    const rec = state.cinemaData[cinema.id];
+                    const rec = getCinemaRecord(cinema.id, d);
                     if (!rec || !Array.isArray(rec.movies)) return;
 
                     rec.movies.forEach(cm => {
                         if (!cm || !cm.title) return;
-                        const normKey = normalizeTitleKey(cm.title);
-                        if (!normKey) return;
+                        const sig = parseTitleSignature(cm.title);
+                        if (!sig.canonicalKey) return;
 
                         const tmdb = findBestTmdbMatch(cm.title);
-                        const groupKey = tmdb ? `tmdb:${tmdb.id}` : `norm:${normKey}`;
+                        const groupKey = tmdb ? `tmdb:${tmdb.id}` : `canon:${sig.canonicalKey}`;
 
                         if (!byKey.has(groupKey)) {
                             byKey.set(groupKey, {
                                 key: groupKey,
-                                normKey,
+                                canonicalKey: sig.canonicalKey,
                                 title: tmdb ? tmdb.title : cleanTitleForSearch(cm.title) || cm.title,
                                 rawTitle: cm.title,
                                 tmdb: tmdb || null,
@@ -3408,16 +3793,42 @@
             }
 
             /* =================================================================
-               INDICADORES DE SINCRONIZACIÓN
+               INDICADORES DE SINCRONIZACIÓN Y SELECTOR DE DÍAS
                ================================================================= */
+            function renderDateStrip() {
+                if (!el.dateBar || !el.dateStrip) return;
+                const shouldHide = state.activeTab === 'movies' && state.moviesMode === 'spain';
+                el.dateBar.classList.toggle('hidden', shouldHide);
+
+                el.dateStrip.innerHTML = state.upcomingDays.map(day => {
+                    const active = day.iso === state.selectedDate;
+                    return `
+                        <button type="button" class="date-pill ${active ? 'active' : ''}" role="tab" aria-selected="${active}" data-date="${day.iso}">
+                            <span class="date-pill-day">${escapeHtml(day.label)}</span>
+                            <span class="date-pill-num">${escapeHtml(day.numLabel)}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                el.dateStrip.querySelectorAll('.date-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        selectDate(btn.getAttribute('data-date'));
+                    });
+                });
+            }
+
             function updateSyncIndicators() {
-                const loadingIds = MY_CINEMAS.filter(c => state.cinemaLoading[c.id]);
-                const loadedCount = MY_CINEMAS.filter(c => state.cinemaData[c.id] && state.cinemaData[c.id].movies.length > 0).length;
+                const dayObj = getSelectedDayObj();
+                const loadingIds = MY_CINEMAS.filter(c => isCinemaLoading(c.id));
+                const loadedCount = MY_CINEMAS.filter(c => {
+                    const rec = getCinemaRecord(c.id);
+                    return rec && rec.movies.length > 0;
+                }).length;
 
                 if (el.headerSyncChip && el.headerSyncText) {
                     if (loadingIds.length > 0) {
                         el.headerSyncChip.classList.remove('hidden');
-                        el.headerSyncText.textContent = `Cines ${loadedCount}/${MY_CINEMAS.length}`;
+                        el.headerSyncText.textContent = `${dayObj.shortLabel} · ${loadedCount}/${MY_CINEMAS.length}`;
                     } else {
                         el.headerSyncChip.classList.add('hidden');
                     }
@@ -3426,24 +3837,31 @@
                 if (el.moviesProgressLine) {
                     if (loadingIds.length > 0) {
                         el.moviesProgressLine.classList.remove('hidden');
-                        el.moviesProgressLine.innerHTML = `<span class="mini-spinner"></span><span>Cargando cines (${loadedCount}/${MY_CINEMAS.length})...</span>`;
+                        el.moviesProgressLine.innerHTML = `<span class="mini-spinner"></span><span>Cargando ${escapeHtml(dayObj.phrase)} (${loadedCount}/${MY_CINEMAS.length})...</span>`;
                     } else {
                         el.moviesProgressLine.classList.add('hidden');
                     }
                 }
 
+                if (el.btnRefreshCinemasForce) {
+                    el.btnRefreshCinemasForce.textContent = isTodaySelected() ? 'Actualizar hoy' : `Actualizar ${dayObj.shortLabel}`;
+                }
+
                 if (el.cinemasStatusLeft) {
                     if (loadingIds.length > 0) {
-                        el.cinemasStatusLeft.innerHTML = `<span class="mini-spinner"></span><span>Consultando ${loadingIds.map(c => c.short).join(', ')} (${loadedCount}/${MY_CINEMAS.length})...</span>`;
+                        el.cinemasStatusLeft.innerHTML = `<span class="mini-spinner"></span><span>Consultando ${loadingIds.map(c => c.short).join(', ')} para ${escapeHtml(dayObj.phrase)} (${loadedCount}/${MY_CINEMAS.length})...</span>`;
                     } else if (loadedCount > 0) {
                         const sources = MY_CINEMAS
-                            .map(c => state.cinemaData[c.id] && state.cinemaData[c.id].source)
+                            .map(c => {
+                                const rec = getCinemaRecord(c.id);
+                                return rec && rec.source;
+                            })
                             .filter(Boolean);
-                        const hasLive = sources.includes('live');
-                        const tag = hasLive ? 'En vivo hoy' : 'Caché de hoy';
-                        el.cinemasStatusLeft.innerHTML = `<span>${loadedCount}/${MY_CINEMAS.length} cines con sesiones · ${tag}</span>`;
+                        const hasLive = sources.includes('live') || sources.includes('publicine') || sources.includes('cinerama') || sources.includes('serpapi');
+                        const tag = hasLive ? 'En vivo' : 'Caché';
+                        el.cinemasStatusLeft.innerHTML = `<span>${loadedCount}/${MY_CINEMAS.length} cines · ${escapeHtml(dayObj.shortLabel)} · ${tag}</span>`;
                     } else {
-                        el.cinemasStatusLeft.innerHTML = `<span>0/${MY_CINEMAS.length} cines cargados hoy</span>`;
+                        el.cinemasStatusLeft.innerHTML = `<span>0/${MY_CINEMAS.length} cines con sesiones para ${escapeHtml(dayObj.phrase)}</span>`;
                     }
                 }
             }
@@ -3468,8 +3886,8 @@
 
                 MY_CINEMAS.forEach(c => {
                     const count = catalog.filter(item => item.cinemaIds.includes(c.id)).length;
-                    const isLoading = Boolean(state.cinemaLoading[c.id]);
-                    const hasErr = Boolean(state.cinemaErrors[c.id]);
+                    const isLoading = isCinemaLoading(c.id);
+                    const hasErr = Boolean(getCinemaError(c.id));
                     pills.push(`
                         <button type="button" class="cinema-pill ${state.moviesCinemaFilter === c.id ? 'active' : ''}" data-mc="${c.id}">
                             ${isLoading ? '<span class="mini-spinner"></span>' : ''}
@@ -3571,7 +3989,7 @@
 
                 renderMoviesCinemaStrip(catalog);
 
-                const anyCinemaLoading = MY_CINEMAS.some(c => state.cinemaLoading[c.id]);
+                const anyCinemaLoading = MY_CINEMAS.some(c => isCinemaLoading(c.id));
                 const showSkeleton = (state.moviesMode === 'spain' && state.moviesLoading && state.movies.length === 0)
                     || (state.moviesMode === 'my_cinemas' && anyCinemaLoading && catalog.length === 0);
 
@@ -3588,7 +4006,6 @@
                 const q = state.moviesSearch.trim().toLowerCase();
 
                 if (state.moviesMode === 'my_cinemas') {
-                    // Aviso discreto si hay películas sin póster y falta /api/search
                     const unmatchedCount = catalog.filter(item => !item.tmdb).length;
                     const workerMissingSearch = state.workerUrl && state.health && !state.health.hasSearch && !state.tmdbToken;
                     if (el.unmatchedInfoBar && el.unmatchedInfoText) {
@@ -3635,17 +4052,19 @@
                             const db = (b.tmdb && b.tmdb.release_date) || '';
                             return db.localeCompare(da);
                         }
-                        // Default: más pases
                         if (b.totalSessions !== a.totalSessions) return b.totalSessions - a.totalSessions;
                         return ((b.tmdb && b.tmdb.vote_average) || 0) - ((a.tmdb && a.tmdb.vote_average) || 0);
                     });
 
                     if (!list.length) {
+                        const dayObj = getSelectedDayObj();
                         el.moviesGrid.classList.add('hidden');
                         el.moviesEmpty.classList.remove('hidden');
                         if (catalog.length === 0) {
-                            el.moviesEmptyTitle.textContent = 'Sin horarios cargados hoy';
-                            el.moviesEmptyText.textContent = 'No se han cargado sesiones de tus 4 cines todavía. Pulsa «Actualizar» o cambia a «Estrenos España».';
+                            el.moviesEmptyTitle.textContent = `Sin horarios cargados para ${dayObj.phrase}`;
+                            el.moviesEmptyText.textContent = isTodaySelected()
+                                ? 'No se han cargado sesiones de tus 4 cines todavía. Pulsa «Actualizar» o cambia a «Estrenos España».'
+                                : 'Es posible que los cines aún no hayan publicado la programación para ese día (normalmente se publica el miércoles/jueves) o falte actualizar tu worker.js a v4 en Ajustes.';
                         } else {
                             el.moviesEmptyTitle.textContent = 'Sin resultados';
                             el.moviesEmptyText.textContent = 'No hay películas en tus cines que coincidan con los filtros actuales.';
@@ -3722,7 +4141,6 @@
                     });
 
                 } else {
-                    // Modo Estrenos España (TMDB)
                     if (el.unmatchedInfoBar) el.unmatchedInfoBar.classList.add('hidden');
                     renderGenreStrip(state.movies);
 
@@ -3803,7 +4221,7 @@
                         if (!m) return;
                         const unified = tmdbShowtimesMap.get(m.id) || {
                             key: `tmdb:${m.id}`,
-                            normKey: normalizeTitleKey(m.title),
+                            canonicalKey: parseTitleSignature(m.title).canonicalKey,
                             title: m.title,
                             rawTitle: m.title,
                             tmdb: m,
@@ -3847,10 +4265,10 @@
                 ];
 
                 MY_CINEMAS.forEach(c => {
-                    const rec = state.cinemaData[c.id];
+                    const rec = getCinemaRecord(c.id);
                     const count = rec && Array.isArray(rec.movies) ? rec.movies.length : 0;
-                    const isLoading = Boolean(state.cinemaLoading[c.id]);
-                    const hasErr = Boolean(state.cinemaErrors[c.id]) || (rec && count === 0);
+                    const isLoading = isCinemaLoading(c.id);
+                    const hasErr = Boolean(getCinemaError(c.id)) || (rec && count === 0);
 
                     pills.push(`
                         <button type="button" class="cinema-pill ${state.selectedCinema === c.id ? 'active' : ''}" data-cinema="${c.id}">
@@ -3875,12 +4293,12 @@
                 updateSyncIndicators();
                 renderCinemaStrip();
 
-                // Acciones derechas y enlaces rápidos
                 const selectedObj = MY_CINEMAS.find(c => c.id === state.selectedCinema);
+                const dayObj = getSelectedDayObj();
 
                 if (el.cinemaActionRight) {
                     if (selectedObj) {
-                        const busy = Boolean(state.cinemaLoading[selectedObj.id]);
+                        const busy = isCinemaLoading(selectedObj.id);
                         el.cinemaActionRight.innerHTML = `
                             <button id="btn-reload-single-cinema" type="button" class="btn-ghost" ${busy ? 'disabled' : ''}>${busy ? 'Cargando...' : 'Actualizar sala'}</button>
                             <a href="${escapeHtml(selectedObj.webUrl)}" target="_blank" rel="noopener noreferrer" class="btn-text">Web oficial ↗</a>
@@ -3888,7 +4306,7 @@
                         `;
                         const reloadBtn = document.getElementById('btn-reload-single-cinema');
                         if (reloadBtn) {
-                            reloadBtn.addEventListener('click', () => fetchSingleCinema(selectedObj.id, true));
+                            reloadBtn.addEventListener('click', () => fetchSingleCinema(selectedObj.id, true, state.selectedDate));
                         }
                     } else {
                         el.cinemaActionRight.innerHTML = '';
@@ -3905,11 +4323,10 @@
                     }
                 }
 
-                // Errores o diagnóstico de sala seleccionada
                 if (el.cinemaErrorSlot) {
                     if (selectedObj) {
-                        const errMsg = state.cinemaErrors[selectedObj.id];
-                        const rec = state.cinemaData[selectedObj.id];
+                        const errMsg = getCinemaError(selectedObj.id);
+                        const rec = getCinemaRecord(selectedObj.id);
                         if (errMsg) {
                             el.cinemaErrorSlot.innerHTML = `
                                 <div class="cinema-error-banner">
@@ -3921,15 +4338,15 @@
                                 </div>
                             `;
                             const retryBtn = document.getElementById('btn-retry-selected-cinema');
-                            if (retryBtn) retryBtn.addEventListener('click', () => fetchSingleCinema(selectedObj.id, true));
-                        } else if (rec && rec.movies.length === 0 && !state.cinemaLoading[selectedObj.id]) {
+                            if (retryBtn) retryBtn.addEventListener('click', () => fetchSingleCinema(selectedObj.id, true, state.selectedDate));
+                        } else if (rec && rec.movies.length === 0 && !isCinemaLoading(selectedObj.id)) {
                             const diagHtml = rec.diagnostic
-                                ? `<details class="diagnostic-details"><summary>Ver diagnóstico técnico de Google/SerpApi</summary><pre>${escapeHtml(JSON.stringify(rec.diagnostic, null, 2))}</pre></details>`
+                                ? `<details class="diagnostic-details"><summary>Ver diagnóstico técnico</summary><pre>${escapeHtml(JSON.stringify(rec.diagnostic, null, 2))}</pre></details>`
                                 : '';
                             el.cinemaErrorSlot.innerHTML = `
                                 <div class="cinema-error-banner" style="flex-direction:column; align-items:stretch;">
                                     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-                                        <span>Google no devolvió tabla de horarios para <strong>${escapeHtml(selectedObj.name)}</strong>. Si aún no actualizaste tu Worker, copia el nuevo <code>worker.js</code> en <strong>Ajustes</strong>.</span>
+                                        <span>Sin horarios publicados para <strong>${escapeHtml(selectedObj.name)}</strong> (${escapeHtml(dayObj.phrase)}). Si aún no desplegaste v4, copia el nuevo <code>worker.js</code> en <strong>Ajustes</strong>.</span>
                                         <div style="display:flex; gap:10px; align-items:center;">
                                             <button id="btn-open-settings-diag" type="button" class="btn-ghost">Abrir Ajustes</button>
                                             <a href="${escapeHtml(selectedObj.webUrl)}" target="_blank" rel="noopener noreferrer" class="subtle-link">Web oficial ↗</a>
@@ -3944,11 +4361,14 @@
                             el.cinemaErrorSlot.innerHTML = '';
                         }
                     } else {
-                        const failed = MY_CINEMAS.filter(c => state.cinemaErrors[c.id] || (state.cinemaData[c.id] && state.cinemaData[c.id].movies.length === 0));
-                        if (failed.length > 0 && !MY_CINEMAS.some(c => state.cinemaLoading[c.id])) {
+                        const failed = MY_CINEMAS.filter(c => {
+                            const rec = getCinemaRecord(c.id);
+                            return Boolean(getCinemaError(c.id)) || (rec && rec.movies.length === 0);
+                        });
+                        if (failed.length > 0 && !MY_CINEMAS.some(c => isCinemaLoading(c.id))) {
                             el.cinemaErrorSlot.innerHTML = `
                                 <div class="cinema-error-banner">
-                                    <span>Sin tabla de horarios hoy en: <strong>${failed.map(c => escapeHtml(c.short)).join(', ')}</strong>. Puedes abrir su web oficial o actualizar tu <code>worker.js</code> en Ajustes.</span>
+                                    <span>Sin horarios publicados para ${escapeHtml(dayObj.phrase)} en: <strong>${failed.map(c => escapeHtml(c.short)).join(', ')}</strong>.</span>
                                     <button id="btn-open-settings-all-diag" type="button" class="btn-ghost">Ajustes</button>
                                 </div>
                             `;
@@ -3960,7 +4380,6 @@
                     }
                 }
 
-                // Listado de sesiones
                 const catalog = buildUnifiedCinemaCatalog();
                 const q = state.cinemasSearch.trim().toLowerCase();
 
@@ -4002,13 +4421,13 @@
                 });
 
                 if (!rows.length) {
-                    const anyLoading = MY_CINEMAS.some(c => state.cinemaLoading[c.id]);
+                    const anyLoading = MY_CINEMAS.some(c => isCinemaLoading(c.id));
                     el.scheduleList.innerHTML = `
                         <div class="empty-state">
-                            <h3>${anyLoading ? 'Cargando horarios de hoy...' : 'No hay sesiones para mostrar'}</h3>
+                            <h3>${anyLoading ? `Cargando horarios para ${escapeHtml(dayObj.phrase)}...` : `No hay sesiones para ${escapeHtml(dayObj.phrase)}`}</h3>
                             <p>${anyLoading
                                 ? 'Consultando tus cines en tiempo real. En unos segundos aparecerán las sesiones.'
-                                : 'Prueba a quitar filtros o pulsa «Actualizar hoy» para volver a consultar los horarios.'}</p>
+                                : 'Prueba con otro día, quita filtros o revisa directamente las webs oficiales de las salas.'}</p>
                             <div class="empty-cinema-links">
                                 ${MY_CINEMAS.map(c => `<a href="${escapeHtml(c.webUrl)}" target="_blank" rel="noopener noreferrer" class="btn-text">${escapeHtml(c.name)} ↗</a>`).join('')}
                             </div>
@@ -4083,6 +4502,7 @@
             }
 
             function renderAllViews() {
+                renderDateStrip();
                 renderMoviesView();
                 renderCinemasView();
             }
@@ -4129,7 +4549,7 @@
 
                 el.detailSynopsis.textContent = (m && m.overview)
                     ? m.overview
-                    : 'Sinopsis no disponible en TMDB para este título. Puedes ver el tráiler en YouTube o consultar sus sesiones hoy.';
+                    : 'Sinopsis no disponible en TMDB para este título. Puedes ver el tráiler en YouTube o consultar sus sesiones.';
 
                 el.linkDetailYt.href = getYoutubeSearchUrl(item.title, year);
                 el.detailTrailerBox.innerHTML = '';
@@ -4137,7 +4557,10 @@
                 el.btnDetailTrailer.textContent = '▶ Ver tráiler';
                 el.btnDetailTrailer.disabled = false;
 
-                // Horarios en tus 4 cines
+                const dayObj = getSelectedDayObj();
+                if (el.detailShowtimesLabel) {
+                    el.detailShowtimesLabel.textContent = `Sesiones ${dayObj.phrase} en tus cines`;
+                }
                 const cinemaIds = item.cinemaIds || [];
                 if (cinemaIds.length > 0) {
                     el.detailShowtimesContent.innerHTML = cinemaIds.map(cid => {
@@ -4163,7 +4586,7 @@
                 } else {
                     el.detailShowtimesContent.innerHTML = `
                         <p style="font-size:0.84rem; color:var(--text-secondary);">
-                            No constan sesiones hoy en los cines cargados.
+                            No constan sesiones ${escapeHtml(dayObj.phrase)} en los cines cargados.
                             <a href="${escapeHtml(getGoogleShowtimesUrl(item.title + ' cartelera Barcelona'))}" target="_blank" rel="noopener noreferrer" class="subtle-link">Buscar pases en Google ↗</a>
                         </p>
                     `;
@@ -4264,7 +4687,7 @@
                 const health = await checkHealth();
                 await loadMovies(true);
                 if (health && health.ok && state.autoLoadShowtimes) {
-                    loadCinemasProgressively(false);
+                    loadCinemasProgressively(false, state.selectedDate);
                 }
             }
 
@@ -4275,20 +4698,33 @@
                 await checkHealth();
                 await loadMovies(false);
                 if (state.autoLoadShowtimes) {
-                    loadCinemasProgressively(false);
+                    loadCinemasProgressively(false, state.selectedDate);
                 }
             }
 
             function clearTodayCache() {
                 safeRemove('ce_movies_' + getTodayISO());
-                MY_CINEMAS.forEach(c => safeRemove(getCinemaCacheKey(c.id)));
+                state.upcomingDays.forEach(day => {
+                    MY_CINEMAS.forEach(c => safeRemove(getCinemaCacheKey(c.id, day.iso)));
+                });
+                try {
+                    const lookupKeys = [];
+                    for (let i = 0; i < window.localStorage.length; i++) {
+                        const k = window.localStorage.key(i);
+                        if (k && k.startsWith('ce_lookup_')) lookupKeys.push(k);
+                    }
+                    lookupKeys.forEach(k => safeRemove(k));
+                } catch (e) {
+                    // Ignorar si localStorage no es enumerable
+                }
+                state.lookupCache = {};
                 state.cinemaData = {};
                 state.cinemaErrors = {};
                 updateSyncIndicators();
                 renderAllViews();
                 loadMovies(true);
                 if (state.autoLoadShowtimes && state.workerUrl) {
-                    loadCinemasProgressively(false);
+                    loadCinemasProgressively(false, state.selectedDate);
                 }
             }
 
@@ -4331,6 +4767,7 @@
                 el.mobTabMovies.classList.toggle('active', isMovies);
                 el.mobTabCinemas.classList.toggle('active', !isMovies);
 
+                renderDateStrip();
                 window.scrollTo({ top: 0, behavior: 'instant' });
             }
 
@@ -4338,13 +4775,11 @@
                EVENTOS
                ================================================================= */
             function bindEvents() {
-                // Pestañas escritorio y móvil
                 el.tabMovies.addEventListener('click', () => switchTab('movies'));
                 el.tabCinemas.addEventListener('click', () => switchTab('cinemas'));
                 el.mobTabMovies.addEventListener('click', () => switchTab('movies'));
                 el.mobTabCinemas.addEventListener('click', () => switchTab('cinemas'));
 
-                // Ajustes
                 el.btnSettingsDesktop.addEventListener('click', openSettingsModal);
                 el.mobTabSettings.addEventListener('click', openSettingsModal);
                 el.subtleBarAction.addEventListener('click', openSettingsModal);
@@ -4354,29 +4789,28 @@
                     if (e.target === el.settingsModal) closeSettingsModal();
                 });
 
-                // Botón recargar global
                 el.btnRefresh.addEventListener('click', async () => {
                     el.btnRefresh.classList.add('spinning');
                     try {
                         await loadMovies(true);
                         if (state.workerUrl) {
-                            await loadCinemasProgressively(true);
+                            await loadCinemasProgressively(true, state.selectedDate);
                         }
                     } finally {
                         el.btnRefresh.classList.remove('spinning');
                     }
                 });
 
-                // Instalar PWA
                 el.btnInstallHeader.addEventListener('click', triggerPwaInstall);
 
-                // Vista 1: Modo y filtros
                 el.modeMyCinemas.addEventListener('click', () => {
                     state.moviesMode = 'my_cinemas';
+                    renderDateStrip();
                     renderMoviesView();
                 });
                 el.modeSpain.addEventListener('click', () => {
                     state.moviesMode = 'spain';
+                    renderDateStrip();
                     renderMoviesView();
                 });
                 el.moviesSearch.addEventListener('input', (e) => {
@@ -4409,7 +4843,6 @@
                     renderMoviesView();
                 });
 
-                // Vista 2: Mis cines
                 el.cinemasSearch.addEventListener('input', (e) => {
                     state.cinemasSearch = e.target.value || '';
                     renderCinemasView();
@@ -4422,17 +4855,15 @@
                     });
                 });
                 el.btnRefreshCinemasForce.addEventListener('click', () => {
-                    loadCinemasProgressively(true);
+                    loadCinemasProgressively(true, state.selectedDate);
                 });
 
-                // Modal detalle
                 el.btnCloseDetail.addEventListener('click', closeDetailModal);
                 el.detailModal.addEventListener('click', (e) => {
                     if (e.target === el.detailModal) closeDetailModal();
                 });
                 el.btnDetailTrailer.addEventListener('click', loadDetailTrailer);
 
-                // Modal ajustes acciones
                 el.btnSaveTestWorker.addEventListener('click', saveAndTestSettings);
                 el.btnRestoreDefault.addEventListener('click', restoreDefaultWorker);
                 el.btnClearCache.addEventListener('click', clearTodayCache);
@@ -4444,7 +4875,6 @@
                     safeSet('ce_autoload_showtimes', String(state.autoLoadShowtimes));
                 });
 
-                // Tecla Escape
                 document.addEventListener('keydown', (e) => {
                     if (e.key === 'Escape') {
                         if (!el.detailModal.classList.contains('hidden')) closeDetailModal();
@@ -4452,7 +4882,6 @@
                     }
                 });
 
-                // Evento PWA install prompt
                 window.addEventListener('beforeinstallprompt', (e) => {
                     e.preventDefault();
                     state.deferredInstallPrompt = e;
@@ -4470,11 +4899,13 @@
                 try {
                     cacheDom();
                     setupPwaAssets();
+                    state.upcomingDays = buildUpcomingDays(7);
+                    state.selectedDate = state.upcomingDays[0].iso;
                     if (el.headerDate) el.headerDate.textContent = formatShortHeaderDate();
 
                     loadStoredConfig();
                     hydrateLookupsFromLocalStorage();
-                    hydrateShowtimesFromLocalStorage();
+                    hydrateShowtimesForDate(state.selectedDate);
                     bindEvents();
                     renderPwaInstallCard();
                     renderAllViews();
@@ -4485,7 +4916,7 @@
                     await Promise.all([healthPromise, moviesPromise]);
 
                     if (state.autoLoadShowtimes && state.workerUrl) {
-                        await loadCinemasProgressively(false);
+                        await loadCinemasProgressively(false, state.selectedDate);
                     }
                     enrichUnmatchedMovies();
                 } catch (err) {
