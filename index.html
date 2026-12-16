@@ -10,6 +10,10 @@
     <meta name="apple-mobile-web-app-title" content="Cartelera">
     <title>Cartelera · Barcelona &amp; Vallès</title>
 
+    <!-- Icono editorial para Google / Chrome, pestañas y accesos directos -->
+    <link id="pwa-favicon-link" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23d9a14a' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='28' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f2efe9'%3EC%3C/text%3E%3Ccircle cx='46' cy='41' r='3.6' fill='%23d9a14a'/%3E%3C/svg%3E">
+    <link id="pwa-shortcut-icon" rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%23d9a14a' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='28' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23f2efe9'%3EC%3C/text%3E%3Ccircle cx='46' cy='41' r='3.6' fill='%23d9a14a'/%3E%3C/svg%3E">
+
     <!-- Manifest PWA (generado dinámicamente con Blob JSON en JS) -->
     <link id="pwa-manifest-link" rel="manifest" href="">
 
@@ -460,7 +464,7 @@
         .btn-text {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
             font-size: 0.8rem;
             font-weight: 500;
             color: var(--text-secondary);
@@ -470,6 +474,19 @@
 
         .btn-text:hover {
             color: var(--text-primary);
+        }
+
+        .google-g-icon {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: -2px;
+        }
+
+        .cinemas-search-input {
+            flex: 1 1 180px;
+            max-width: 260px;
         }
 
         /* =====================================================================
@@ -727,6 +744,7 @@
             gap: 10px;
             cursor: pointer;
             outline: none;
+            min-width: 0;
         }
 
         .poster-frame {
@@ -883,6 +901,7 @@
             display: flex;
             flex-direction: column;
             gap: 2px;
+            min-width: 0;
         }
 
         .movie-title {
@@ -1099,7 +1118,7 @@
 
         .schedule-row {
             display: grid;
-            grid-template-columns: 62px 1fr;
+            grid-template-columns: 62px minmax(0, 1fr);
             gap: 16px;
             padding: 18px 0;
             border-bottom: 1px solid var(--border-hairline);
@@ -1657,13 +1676,31 @@
         .mobile-tab-dot.err { background: var(--status-err); }
 
         @media (max-width: 720px) {
+            html, body {
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+
             .container {
-                padding: 0 16px;
+                padding: 0 14px;
             }
 
             .header-inner {
-                grid-template-columns: 1fr auto;
-                height: 58px;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 8px;
+                height: 56px;
+            }
+
+            .brand-wordmark {
+                font-size: 1.32rem;
+            }
+
+            .sync-chip {
+                padding: 4px 8px;
+                font-size: 0.68rem;
+                max-width: 145px;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .desktop-nav,
@@ -1676,13 +1713,96 @@
             }
 
             .main-content {
-                padding-top: 16px;
+                padding-top: 14px;
                 padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 28px);
+                gap: 14px;
+            }
+
+            .mode-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .mode-toggle {
+                width: 100%;
+                display: flex;
+            }
+
+            .mode-btn {
+                flex: 1;
+                justify-content: center;
+                padding: 7px 10px;
+                font-size: 0.8rem;
+            }
+
+            .filter-row-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+
+            .search-wrap {
+                flex: 1 1 auto;
+                max-width: none;
+                width: 100%;
+            }
+
+            .filter-controls-right {
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .filter-controls-right .minimal-select {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .cinema-action-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .cinema-action-left {
+                flex-direction: column;
+                align-items: stretch;
+                flex: 1 1 auto;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .cinemas-search-input {
+                flex: 1 1 auto;
+                max-width: none;
+                width: 100%;
+            }
+
+            .format-seg {
+                width: 100%;
+                display: flex;
+            }
+
+            .format-seg-btn {
+                flex: 1;
+                text-align: center;
+                padding: 6px 8px;
+            }
+
+            .cinema-action-right {
+                width: 100%;
+                justify-content: space-between;
             }
 
             .movies-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 18px 12px;
+                gap: 16px 12px;
+            }
+
+            .movie-title {
+                font-size: 0.96rem;
             }
 
             .poster-hover-overlay {
@@ -1706,13 +1826,53 @@
                 padding-bottom: var(--safe-bottom);
             }
 
-            .schedule-row {
-                grid-template-columns: 52px 1fr;
+            .detail-backdrop {
+                height: 168px;
+            }
+
+            .detail-body {
+                padding: 16px 16px 24px;
+                gap: 14px;
+            }
+
+            .detail-header-row {
                 gap: 12px;
             }
 
+            .detail-poster {
+                width: 70px;
+            }
+
+            .detail-title {
+                font-size: 1.35rem;
+            }
+
+            .schedule-row {
+                grid-template-columns: 50px minmax(0, 1fr);
+                gap: 12px;
+                padding: 14px 0;
+            }
+
             .schedule-thumb {
-                width: 52px;
+                width: 50px;
+            }
+
+            .schedule-title {
+                font-size: 1.08rem;
+            }
+
+            .format-line {
+                gap: 6px;
+            }
+
+            .format-tag {
+                min-width: 54px;
+                font-size: 0.66rem;
+            }
+
+            .time-pill {
+                font-size: 0.76rem;
+                padding: 4px 8px;
             }
         }
     </style>
@@ -1847,7 +2007,7 @@
 
         <div class="cinema-action-bar">
             <div class="cinema-action-left">
-                <input id="cinemas-search" type="search" class="minimal-input" placeholder="Filtrar película..." style="flex:1 1 180px; max-width:260px;">
+                <input id="cinemas-search" type="search" class="minimal-input cinemas-search-input" placeholder="Filtrar película...">
                 <div class="format-seg" role="group" aria-label="Filtrar formato">
                     <button type="button" class="format-seg-btn active" data-format="all">Todos</button>
                     <button type="button" class="format-seg-btn" data-format="vose">VOSE</button>
@@ -1998,13 +2158,13 @@
 
                 <details class="settings-collapsible" open>
                     <summary>
-                        <span>Actualizar Cloudflare Worker v4.1 (varios días + secuelas/reestrenos separados)</span>
+                        <span>Actualizar Cloudflare Worker v4.2 (carteles mejorados + varios días + Dune separados)</span>
                         <span style="font-size:0.75rem; color:var(--text-muted);">▾</span>
                     </summary>
                     <div class="field" style="margin-top:12px;">
-                        <span class="field-hint">Copia este código y pégalo en tu Worker de Cloudflare (<code>pelis.sergiocobaa.workers.dev</code>). Mejora <code>/api/search</code> para diferenciar entregas y reestrenos (p. ej. <strong>Dune</strong>, <strong>Dune: Parte Dos</strong> y <strong>Dune: Parte Tres</strong>) y mantiene soporte multi-día en tus 4 cines.</span>
+                        <span class="field-hint">Copia este código y pégalo en tu Worker de Cloudflare (<code>pelis.sergiocobaa.workers.dev</code>). Mejora <code>/api/search</code> para cargar también carteles de títulos traducidos o con subtítulos, manteniendo separadas entregas y reestrenos (<strong>Dune 1, 2 y 3</strong>) y soporte multi-día.</span>
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
-                            <button id="btn-copy-worker-code" type="button" class="btn-primary">Copiar worker.js v4.1</button>
+                            <button id="btn-copy-worker-code" type="button" class="btn-primary">Copiar worker.js v4.2</button>
                             <span id="copy-worker-feedback" class="mono" style="font-size:0.74rem; color:var(--status-ok);"></span>
                         </div>
                     </div>
@@ -2062,19 +2222,28 @@
                 }
             ];
 
+            const TMDB_IMG_W342 = 'https://image.tmdb.org/t/p/w342';
             const TMDB_IMG_W500 = 'https://image.tmdb.org/t/p/w500';
             const TMDB_IMG_W780 = 'https://image.tmdb.org/t/p/w780';
             const LOOKUP_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-            const LOOKUP_PREFIX = 'ce_lookup_v2_';
+            const LOOKUP_PREFIX = 'ce_lookup_v3_';
 
-            // Código actualizado v4.1 para Cloudflare Workers (Multi-día + Publicine + Cinerama + SerpApi + /api/search con separación de secuelas)
+            // Icono oficial SVG multicolor de Google para enlaces de búsqueda rápida
+            const GOOGLE_ICON_SVG = '<svg class="google-g-icon" viewBox="0 0 24 24" aria-hidden="true">'
+                + '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>'
+                + '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>'
+                + '<path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>'
+                + '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>'
+                + '</svg>';
+
+            // Código actualizado v4.2 para Cloudflare Workers (Carteles mejorados + Multi-día + Publicine + Cinerama + SerpApi + separación de secuelas)
             const UPDATED_WORKER_CODE = [
                 '/**',
-                ' * Cloudflare Worker Backend v4.1 para Cartelera Express (Multi-día + Secuelas/Reestrenos)',
+                ' * Cloudflare Worker Backend v4.2 para Cartelera Express (Multi-día + Carteles + Secuelas/Reestrenos)',
                 ' * Secrets: TMDB_TOKEN, SERPAPI_KEY (opcional respaldo) | Binding KV opcional: CACHE',
                 ' */',
                 '',
-                'const WORKER_VERSION = "4.1-sequels";',
+                'const WORKER_VERSION = "4.2-posters";',
                 '',
                 'const CORS_HEADERS = {',
                 '  "Access-Control-Allow-Origin": "*",',
@@ -2425,33 +2594,56 @@
                 '  if (!sigA.norm) return 0;',
                 '  const tmdbYear = (tmdbMovie.release_date || "").slice(0, 4);',
                 '  if (sigA.year && tmdbYear && Math.abs(Number(sigA.year) - Number(tmdbYear)) > 1) return 0;',
+                '  const rawClean = cleanTitleForSearch(rawQuery);',
+                '  const aliasList = [rawClean];',
+                '  const parenMatch = rawClean.match(/^(.+?)\\s*\\(([^()]{3,})\\)\\s*$/);',
+                '  if (parenMatch) {',
+                '    if (parenMatch[1].trim()) aliasList.push(parenMatch[1].trim());',
+                '    if (!/^(?:19|20)\\d{2}$/.test(parenMatch[2].trim())) aliasList.push(parenMatch[2].trim());',
+                '  }',
                 '  const cands = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);',
                 '  let best = 0;',
-                '  for (const cRaw of cands) {',
-                '    const sigB = parseTitleSignature(cRaw);',
-                '    if (!sigB.norm) continue;',
-                '    if (sigA.effInst !== sigB.effInst) continue;',
-                '    if (sigA.otherNums !== sigB.otherNums) continue;',
-                '    let score = 0;',
-                '    if (sigA.norm === sigB.norm) score = 100;',
-                '    else if (sigA.base && sigA.base === sigB.base) score = 95;',
-                '    else {',
-                '      const setA = Array.from(new Set(sigA.base.split(" ").filter(Boolean))).sort().join(" ");',
-                '      const setB = Array.from(new Set(sigB.base.split(" ").filter(Boolean))).sort().join(" ");',
-                '      if (setA && setA === setB) score = 90;',
+                '  for (const aRaw of aliasList) {',
+                '    const sA = parseTitleSignature(aRaw);',
+                '    if (!sA.norm) continue;',
+                '    for (const cRaw of cands) {',
+                '      const sigB = parseTitleSignature(cRaw);',
+                '      if (!sigB.norm) continue;',
+                '      if (sigA.effInst !== sigB.effInst) continue;',
+                '      if (sA.otherNums !== sigB.otherNums) continue;',
+                '      let score = 0;',
+                '      if (sA.norm === sigB.norm) score = 100;',
+                '      else if (sA.base && sA.base === sigB.base) score = 95;',
                 '      else {',
-                '        const shorter = sigA.base.length <= sigB.base.length ? sigA.base : sigB.base;',
-                '        const longer = sigA.base.length <= sigB.base.length ? sigB.base : sigA.base;',
-                '        if (shorter.split(" ").length >= 2 && shorter.length >= 8 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.65) score = 75;',
+                '        const setA = Array.from(new Set(sA.base.split(" ").filter(Boolean))).sort().join(" ");',
+                '        const setB = Array.from(new Set(sigB.base.split(" ").filter(Boolean))).sort().join(" ");',
+                '        if (setA && setA === setB) score = 90;',
+                '        else {',
+                '          const shorter = sA.base.length <= sigB.base.length ? sA.base : sigB.base;',
+                '          const longer = sA.base.length <= sigB.base.length ? sigB.base : sA.base;',
+                '          if (shorter.split(" ").length >= 2 && shorter.length >= 7 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.55) score = 75;',
+                '        }',
                 '      }',
+                '      if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) score += 10;',
+                '      if (score > best) best = score;',
                 '    }',
-                '    if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) score += 10;',
-                '    if (score > best) best = score;',
                 '  }',
                 '  return best;',
                 '}',
                 '',
-                'function pickBestTmdbMovie(rawQuery, list) {',
+                'function isInstallmentCompatible(rawQuery, tmdbMovie) {',
+                '  if (!tmdbMovie) return false;',
+                '  const sigA = parseTitleSignature(rawQuery);',
+                '  const tmdbYear = (tmdbMovie.release_date || "").slice(0, 4);',
+                '  if (sigA.year && tmdbYear && Math.abs(Number(sigA.year) - Number(tmdbYear)) > 1) return false;',
+                '  const cands = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);',
+                '  return cands.some(c => {',
+                '    const sigB = parseTitleSignature(c);',
+                '    return sigA.effInst === sigB.effInst && sigA.otherNums === sigB.otherNums;',
+                '  });',
+                '}',
+                '',
+                'function pickBestTmdbMovie(rawQuery, list, allowTranslatedFallback) {',
                 '  if (!Array.isArray(list) || !list.length) return null;',
                 '  let bestMovie = null;',
                 '  let bestRank = -1;',
@@ -2462,7 +2654,17 @@
                 '    const rank = baseScore * 100 + Math.min(5, Math.log10((m.vote_count || 0) + 1)) + Math.min(5, (m.popularity || 0) / 30) + (yearNum >= 2018 ? 3 : 0);',
                 '    if (rank > bestRank) { bestRank = rank; bestMovie = m; }',
                 '  }',
-                '  return bestMovie;',
+                '  if (bestMovie || !allowTranslatedFallback) return bestMovie;',
+                '  const compat = list.filter(m => isInstallmentCompatible(rawQuery, m) && m.poster_path);',
+                '  if (!compat.length) return null;',
+                '  compat.sort((a, b) => {',
+                '    const ya = Number((a.release_date || "").slice(0, 4)) || 0;',
+                '    const yb = Number((b.release_date || "").slice(0, 4)) || 0;',
+                '    const scoreA = (ya >= 2024 ? 50 : 0) + Math.min(20, (a.popularity || 0) / 5) + Math.min(10, Math.log10((a.vote_count || 0) + 1) * 3);',
+                '    const scoreB = (yb >= 2024 ? 50 : 0) + Math.min(20, (b.popularity || 0) / 5) + Math.min(10, Math.log10((b.vote_count || 0) + 1) * 3);',
+                '    return scoreB - scoreA;',
+                '  });',
+                '  return compat[0];',
                 '}',
                 '',
                 'function normalizeSerpShowtimes(serpData, targetDateIso, todayIso) {',
@@ -2575,7 +2777,7 @@
                 '        const q = (url.searchParams.get("q") || "").trim();',
                 '        if (!q || !env.TMDB_TOKEN) return jsonResponse({ movie: null });',
                 '        const sig = parseTitleSignature(q);',
-                '        const kvKey = "search:v2:" + (sig.base || q.toLowerCase()) + ":" + sig.effInst + ":" + (sig.year || "");',
+                '        const kvKey = "search:v3:" + (sig.base || q.toLowerCase()) + ":" + sig.effInst + ":" + (sig.year || "");',
                 '        if (!forceRefresh && env.CACHE) {',
                 '          const cached = await env.CACHE.get(kvKey, "json");',
                 '          if (cached) return jsonResponse(cached);',
@@ -2583,11 +2785,22 @@
                 '        const cleanQ = cleanTitleForSearch(q).replace(/\\(\\s*(?:19|20)\\d{2}\\s*\\)/g, "").trim() || q;',
                 '        const data = await tmdbRequest("/search/movie", { language: "es-ES", query: cleanQ, include_adult: "false" }, env.TMDB_TOKEN);',
                 '        let candidates = Array.isArray(data.results) ? data.results : [];',
-                '        let movie = pickBestTmdbMovie(q, candidates);',
+                '        let movie = pickBestTmdbMovie(q, candidates, false);',
+                '        if (!movie) {',
+                '          const mainPart = cleanQ.replace(/\\s*\\([^()]+\\)\\s*$/, "").split(/\\.\\s+|:\\s+/)[0].trim();',
+                '          if (mainPart && mainPart.length >= 4 && mainPart.toLowerCase() !== cleanQ.toLowerCase()) {',
+                '            const dataMain = await tmdbRequest("/search/movie", { language: "es-ES", query: mainPart, include_adult: "false" }, env.TMDB_TOKEN);',
+                '            candidates = candidates.concat(Array.isArray(dataMain.results) ? dataMain.results : []);',
+                '            movie = pickBestTmdbMovie(q, candidates, false);',
+                '          }',
+                '        }',
                 '        if (!movie && sig.base && sig.base !== cleanQ.toLowerCase()) {',
                 '          const dataBase = await tmdbRequest("/search/movie", { language: "es-ES", query: sig.base, include_adult: "false" }, env.TMDB_TOKEN);',
                 '          candidates = candidates.concat(Array.isArray(dataBase.results) ? dataBase.results : []);',
-                '          movie = pickBestTmdbMovie(q, candidates);',
+                '          movie = pickBestTmdbMovie(q, candidates, false);',
+                '        }',
+                '        if (!movie && candidates.length) {',
+                '          movie = pickBestTmdbMovie(q, candidates, true);',
                 '        }',
                 '        const payload = { movie };',
                 '        if (env.CACHE && movie) await env.CACHE.put(kvKey, JSON.stringify(payload), { expirationTtl: 604800 });',
@@ -2781,6 +2994,7 @@
 
                 lookupCache: {},
                 lookupInFlight: new Set(),
+                workerSearchUnsupported: false,
 
                 activeDetailItem: null,
                 deferredInstallPrompt: null
@@ -2957,10 +3171,6 @@
                 return { norm, base, installment, effInst, otherNums, year, canonicalKey };
             }
 
-            function normalizeTitleKey(raw) {
-                return parseTitleSignature(raw).canonicalKey;
-            }
-
             function scoreTitleMatch(rawCinemaTitle, tmdbMovie) {
                 if (!tmdbMovie) return 0;
                 const sigA = parseTitleSignature(rawCinemaTitle);
@@ -2971,48 +3181,76 @@
                     return 0;
                 }
 
+                // Probar también alias antes/dentro de paréntesis (p. ej. "The holiday (vacaciones)")
+                const rawClean = cleanTitleForSearch(rawCinemaTitle);
+                const aliasList = [rawClean];
+                const parenMatch = rawClean.match(/^(.+?)\s*\(([^()]{3,})\)\s*$/);
+                if (parenMatch) {
+                    if (parenMatch[1].trim()) aliasList.push(parenMatch[1].trim());
+                    if (!/^(?:19|20)\d{2}$/.test(parenMatch[2].trim())) aliasList.push(parenMatch[2].trim());
+                }
+
                 const candidates = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);
                 let best = 0;
 
-                for (const candRaw of candidates) {
-                    const sigB = parseTitleSignature(candRaw);
-                    if (!sigB.norm) continue;
+                for (const aRaw of aliasList) {
+                    const sA = parseTitleSignature(aRaw);
+                    if (!sA.norm) continue;
 
-                    // Rechazo estricto si cambia el número de entrega (Dune 1 vs 2 vs 3) o números del título
-                    if (sigA.effInst !== sigB.effInst) continue;
-                    if (sigA.otherNums !== sigB.otherNums) continue;
+                    for (const candRaw of candidates) {
+                        const sigB = parseTitleSignature(candRaw);
+                        if (!sigB.norm) continue;
 
-                    let score = 0;
-                    if (sigA.norm === sigB.norm) {
-                        score = 100;
-                    } else if (sigA.base && sigA.base === sigB.base) {
-                        score = 95;
-                    } else {
-                        const setA = Array.from(new Set(sigA.base.split(' ').filter(Boolean))).sort().join(' ');
-                        const setB = Array.from(new Set(sigB.base.split(' ').filter(Boolean))).sort().join(' ');
-                        if (setA && setA === setB) {
-                            score = 90;
+                        // Rechazo estricto si cambia el número de entrega (Dune 1 vs 2 vs 3) o números del título
+                        if (sigA.effInst !== sigB.effInst) continue;
+                        if (sA.otherNums !== sigB.otherNums) continue;
+
+                        let score = 0;
+                        if (sA.norm === sigB.norm) {
+                            score = 100;
+                        } else if (sA.base && sA.base === sigB.base) {
+                            score = 95;
                         } else {
-                            const shorter = sigA.base.length <= sigB.base.length ? sigA.base : sigB.base;
-                            const longer = sigA.base.length <= sigB.base.length ? sigB.base : sigA.base;
-                            const shortWords = shorter.split(' ').filter(Boolean);
-                            // Solo permitir coincidencia parcial con títulos de >= 2 palabras (nunca una sola palabra como "Dune")
-                            if (shortWords.length >= 2 && shorter.length >= 8 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.65) {
-                                score = 75;
+                            const setA = Array.from(new Set(sA.base.split(' ').filter(Boolean))).sort().join(' ');
+                            const setB = Array.from(new Set(sigB.base.split(' ').filter(Boolean))).sort().join(' ');
+                            if (setA && setA === setB) {
+                                score = 90;
+                            } else {
+                                const shorter = sA.base.length <= sigB.base.length ? sA.base : sigB.base;
+                                const longer = sA.base.length <= sigB.base.length ? sigB.base : sA.base;
+                                const shortWords = shorter.split(' ').filter(Boolean);
+                                // Solo permitir coincidencia parcial con títulos de >= 2 palabras (nunca una sola palabra como "Dune")
+                                if (shortWords.length >= 2 && shorter.length >= 7 && longer.includes(shorter) && (shorter.length / longer.length) >= 0.55) {
+                                    score = 75;
+                                }
                             }
                         }
-                    }
 
-                    if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) {
-                        score += 10;
+                        if (score > 0 && sigA.year && tmdbYear && sigA.year === tmdbYear) {
+                            score += 10;
+                        }
+                        if (score > best) best = score;
                     }
-                    if (score > best) best = score;
                 }
 
                 return best;
             }
 
-            function pickBestTmdbCandidate(rawTitle, list) {
+            function isInstallmentCompatible(rawTitle, tmdbMovie) {
+                if (!tmdbMovie) return false;
+                const sigA = parseTitleSignature(rawTitle);
+                const tmdbYear = (tmdbMovie.release_date || '').slice(0, 4);
+                if (sigA.year && tmdbYear && Math.abs(Number(sigA.year) - Number(tmdbYear)) > 1) {
+                    return false;
+                }
+                const cands = [tmdbMovie.title, tmdbMovie.original_title].filter(Boolean);
+                return cands.some(c => {
+                    const sigB = parseTitleSignature(c);
+                    return sigA.effInst === sigB.effInst && sigA.otherNums === sigB.otherNums;
+                });
+            }
+
+            function pickBestTmdbCandidate(rawTitle, list, allowTranslatedFallback) {
                 if (!Array.isArray(list) || !list.length) return null;
                 let bestMovie = null;
                 let bestRank = -1;
@@ -3030,7 +3268,18 @@
                         bestMovie = m;
                     }
                 }
-                return bestMovie;
+                if (bestMovie || !allowTranslatedFallback) return bestMovie;
+
+                const compat = list.filter(m => isInstallmentCompatible(rawTitle, m) && m.poster_path);
+                if (!compat.length) return null;
+                compat.sort((a, b) => {
+                    const ya = Number((a.release_date || '').slice(0, 4)) || 0;
+                    const yb = Number((b.release_date || '').slice(0, 4)) || 0;
+                    const scoreA = (ya >= 2024 ? 50 : 0) + Math.min(20, (a.popularity || 0) / 5) + Math.min(10, Math.log10((a.vote_count || 0) + 1) * 3);
+                    const scoreB = (yb >= 2024 ? 50 : 0) + Math.min(20, (b.popularity || 0) / 5) + Math.min(10, Math.log10((b.vote_count || 0) + 1) * 3);
+                    return scoreB - scoreA;
+                });
+                return compat[0];
             }
 
             function findBestTmdbMatch(rawTitle) {
@@ -3039,59 +3288,12 @@
 
                 if (Object.prototype.hasOwnProperty.call(state.lookupCache, sig.canonicalKey)) {
                     const cached = state.lookupCache[sig.canonicalKey];
-                    if (cached && scoreTitleMatch(rawTitle, cached) >= 70) {
+                    if (cached && isInstallmentCompatible(rawTitle, cached)) {
                         return cached;
                     }
                 }
 
-                return pickBestTmdbCandidate(rawTitle, state.movies);
-            }
-
-            function normalizeTitleKey(raw) {
-                return cleanTitleForSearch(raw)
-                    .toLowerCase()
-                    .normalize('NFD')
-                    .replace(/[\u0300-\u036f]/g, '')
-                    .replace(/\biv\b/g, '4')
-                    .replace(/\biii\b/g, '3')
-                    .replace(/\bii\b/g, '2')
-                    .replace(/[^a-z0-9\s]/g, ' ')
-                    .replace(/\s+/g, ' ')
-                    .trim();
-            }
-
-            function extractNumbers(norm) {
-                const m = norm.match(/\b\d+\b/g);
-                return m ? m.join(',') : '';
-            }
-
-            function findBestTmdbMatch(rawTitle) {
-                const key = normalizeTitleKey(rawTitle);
-                if (!key) return null;
-
-                if (Object.prototype.hasOwnProperty.call(state.lookupCache, key)) {
-                    const cached = state.lookupCache[key];
-                    if (cached) return cached;
-                }
-
-                const keyNums = extractNumbers(key);
-                let partialMatch = null;
-
-                for (const m of state.movies) {
-                    const candidates = [m.title, m.original_title].filter(Boolean).map(normalizeTitleKey);
-                    for (const cand of candidates) {
-                        if (!cand) continue;
-                        if (cand === key) return m;
-                        if (key.length >= 4 && cand.length >= 4) {
-                            const candNums = extractNumbers(cand);
-                            if (keyNums !== candNums) continue;
-                            if (cand.includes(key) || key.includes(cand)) {
-                                if (!partialMatch) partialMatch = m;
-                            }
-                        }
-                    }
-                }
-                return partialMatch;
+                return pickBestTmdbCandidate(rawTitle, state.movies, false);
             }
 
             function isVoseFormat(formatText, rawTitle) {
@@ -3393,8 +3595,8 @@
                         if (!k.startsWith(LOOKUP_PREFIX)) continue;
                         const canonKey = k.slice(LOOKUP_PREFIX.length);
                         const parsed = JSON.parse(window.localStorage.getItem(k) || 'null');
-                        if (parsed && parsed.ts && (now - parsed.ts) < LOOKUP_TTL_MS) {
-                            state.lookupCache[canonKey] = parsed.movie || null;
+                        if (parsed && parsed.ts && (now - parsed.ts) < LOOKUP_TTL_MS && parsed.movie) {
+                            state.lookupCache[canonKey] = parsed.movie;
                         }
                     }
                     staleKeys.forEach(k => safeRemove(k));
@@ -3497,7 +3699,7 @@
                         const ver = data.workerVersion ? `v${data.workerVersion}` : 'versión anterior';
                         el.settingsHealthNote.textContent = data.supportsDates
                             ? `Conectado a ${state.workerUrl} (${ver} · multi-día activo)`
-                            : `Conectado (${ver}). Actualiza a worker.js v4 abajo para consultar otros días de la semana.`;
+                            : `Conectado (${ver}). Actualiza a worker.js v4.2 abajo para consultar otros días y mejorar carteles.`;
                         el.settingsHealthNote.className = 'inline-status ' + (data.supportsDates ? 'ok' : 'warn');
                     }
                     showSubtleBar('');
@@ -3655,7 +3857,7 @@
                 hydrateShowtimesForDate(dateIso);
 
                 if (!isTodaySelected() && state.workerUrl && state.health && !state.health.supportsDates) {
-                    showSubtleBar('Tu Cloudflare Worker aún no tiene soporte multi-día. Copia y despliega worker.js v4 en Ajustes para ver otros días.');
+                    showSubtleBar('Tu Cloudflare Worker aún no tiene soporte multi-día. Copia y despliega worker.js v4.2 en Ajustes para ver otros días.');
                 } else if (state.health && state.health.ok) {
                     showSubtleBar('');
                 }
@@ -3669,7 +3871,7 @@
             }
 
             async function enrichUnmatchedMovies() {
-                const canUseWorkerSearch = Boolean(state.workerUrl && state.health && state.health.hasSearch);
+                const canUseWorkerSearch = Boolean(state.workerUrl && !state.workerSearchUnsupported && (!state.health || state.health.hasSearch !== false));
                 const canUseDirectTmdb = Boolean(state.tmdbToken);
                 if (!canUseWorkerSearch && !canUseDirectTmdb) return;
 
@@ -3681,41 +3883,67 @@
                 );
                 if (!pending.length) return;
 
-                const slice = pending.slice(0, 12);
-                for (const item of slice) {
-                    state.lookupInFlight.add(item.canonicalKey);
-                    const q = cleanTitleForSearch(item.rawTitle || item.title);
-                    const sig = parseTitleSignature(item.rawTitle || item.title);
-                    try {
-                        let found = null;
-                        if (canUseWorkerSearch) {
-                            const res = await fetchJsonWithTimeout(`${state.workerUrl}/api/search?q=${encodeURIComponent(q)}`, {}, 10000);
-                            const candidate = res && res.movie ? res.movie : null;
-                            if (candidate && scoreTitleMatch(item.rawTitle || item.title, candidate) >= 70) {
-                                found = candidate;
+                const slice = pending.slice(0, 40);
+                const BATCH_SIZE = 4;
+
+                for (let i = 0; i < slice.length; i += BATCH_SIZE) {
+                    const batch = slice.slice(i, i + BATCH_SIZE);
+                    let batchFoundAny = false;
+
+                    await Promise.all(batch.map(async (item) => {
+                        state.lookupInFlight.add(item.canonicalKey);
+                        const raw = item.rawTitle || item.title;
+                        const q = cleanTitleForSearch(raw);
+                        const sig = parseTitleSignature(raw);
+                        try {
+                            let found = null;
+                            if (canUseWorkerSearch && !state.workerSearchUnsupported) {
+                                const res = await fetchJsonWithTimeout(`${state.workerUrl}/api/search?q=${encodeURIComponent(q)}`, {}, 10000);
+                                const candidate = res && res.movie ? res.movie : null;
+                                if (candidate && isInstallmentCompatible(raw, candidate)) {
+                                    found = candidate;
+                                }
+                            } else if (canUseDirectTmdb) {
+                                const cleanQ = q.replace(/\(\s*(?:19|20)\d{2}\s*\)/g, '').trim() || q;
+                                const res = await directTmdbRequest('/search/movie', { language: 'es-ES', query: cleanQ, include_adult: 'false' });
+                                let list = Array.isArray(res.results) ? res.results : [];
+                                found = pickBestTmdbCandidate(raw, list, false);
+                                if (!found) {
+                                    const mainPart = cleanQ.replace(/\s*\([^()]+\)\s*$/, '').split(/\.\s+|:\s+/)[0].trim();
+                                    if (mainPart && mainPart.length >= 4 && mainPart.toLowerCase() !== cleanQ.toLowerCase()) {
+                                        const resMain = await directTmdbRequest('/search/movie', { language: 'es-ES', query: mainPart, include_adult: 'false' });
+                                        list = list.concat(Array.isArray(resMain.results) ? resMain.results : []);
+                                        found = pickBestTmdbCandidate(raw, list, false);
+                                    }
+                                }
+                                if (!found && sig.base && sig.base !== cleanQ.toLowerCase()) {
+                                    const resBase = await directTmdbRequest('/search/movie', { language: 'es-ES', query: sig.base, include_adult: 'false' });
+                                    list = list.concat(Array.isArray(resBase.results) ? resBase.results : []);
+                                    found = pickBestTmdbCandidate(raw, list, false);
+                                }
+                                if (!found && list.length) {
+                                    found = pickBestTmdbCandidate(raw, list, true);
+                                }
                             }
-                        } else if (canUseDirectTmdb) {
-                            const cleanQ = q.replace(/\(\s*(?:19|20)\d{2}\s*\)/g, '').trim() || q;
-                            const res = await directTmdbRequest('/search/movie', { language: 'es-ES', query: cleanQ, include_adult: 'false' });
-                            let list = Array.isArray(res.results) ? res.results : [];
-                            found = pickBestTmdbCandidate(item.rawTitle || item.title, list);
-                            if (!found && sig.base && sig.base !== cleanQ.toLowerCase()) {
-                                const resBase = await directTmdbRequest('/search/movie', { language: 'es-ES', query: sig.base, include_adult: 'false' });
-                                list = list.concat(Array.isArray(resBase.results) ? resBase.results : []);
-                                found = pickBestTmdbCandidate(item.rawTitle || item.title, list);
+
+                            if (found) {
+                                state.lookupCache[item.canonicalKey] = found;
+                                safeSet(LOOKUP_PREFIX + item.canonicalKey, JSON.stringify({ ts: Date.now(), movie: found }));
+                                batchFoundAny = true;
+                            } else {
+                                state.lookupCache[item.canonicalKey] = null;
                             }
+                        } catch (e) {
+                            if (e && /HTTP 404/i.test(String(e.message || ''))) {
+                                state.workerSearchUnsupported = true;
+                            }
+                        } finally {
+                            state.lookupInFlight.delete(item.canonicalKey);
                         }
-                        if (found) {
-                            state.lookupCache[item.canonicalKey] = found;
-                            safeSet(LOOKUP_PREFIX + item.canonicalKey, JSON.stringify({ ts: Date.now(), movie: found }));
-                            renderAllViews();
-                        } else {
-                            state.lookupCache[item.canonicalKey] = null;
-                        }
-                    } catch (e) {
-                        // No guardar error permanente
-                    } finally {
-                        state.lookupInFlight.delete(item.canonicalKey);
+                    }));
+
+                    if (batchFoundAny) {
+                        renderAllViews();
                     }
                 }
             }
@@ -4064,7 +4292,7 @@
                             el.moviesEmptyTitle.textContent = `Sin horarios cargados para ${dayObj.phrase}`;
                             el.moviesEmptyText.textContent = isTodaySelected()
                                 ? 'No se han cargado sesiones de tus 4 cines todavía. Pulsa «Actualizar» o cambia a «Estrenos España».'
-                                : 'Es posible que los cines aún no hayan publicado la programación para ese día (normalmente se publica el miércoles/jueves) o falte actualizar tu worker.js a v4 en Ajustes.';
+                                : 'Es posible que los cines aún no hayan publicado la programación para ese día (normalmente se publica el miércoles/jueves) o falte actualizar tu worker.js a v4.2 en Ajustes.';
                         } else {
                             el.moviesEmptyTitle.textContent = 'Sin resultados';
                             el.moviesEmptyText.textContent = 'No hay películas en tus cines que coincidan con los filtros actuales.';
@@ -4077,7 +4305,7 @@
 
                     el.moviesGrid.innerHTML = list.map((item, idx) => {
                         const m = item.tmdb;
-                        const posterUrl = m && m.poster_path ? (TMDB_IMG_W500 + m.poster_path) : '';
+                        const posterUrl = m && m.poster_path ? (TMDB_IMG_W342 + m.poster_path) : '';
                         const rating = m && m.vote_average > 0 ? m.vote_average.toFixed(1) : '—';
                         const genreNames = m && Array.isArray(m.genre_ids)
                             ? m.genre_ids.map(id => state.genresMap[id]).filter(Boolean).slice(0, 2).join(' · ')
@@ -4093,7 +4321,7 @@
                             <article class="movie-card" tabindex="0" data-card-idx="${idx}" data-card-mode="my">
                                 <div class="poster-frame">
                                     ${posterUrl
-                                        ? `<img class="poster-img" src="${escapeHtml(posterUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">`
+                                        ? `<img class="poster-img" src="${escapeHtml(posterUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'">`
                                         : `<div class="poster-fallback">
                                                 <div class="poster-fallback-top"></div>
                                                 <div class="poster-fallback-title">${escapeHtml(item.title)}</div>
@@ -4181,7 +4409,7 @@
                     el.moviesGrid.classList.remove('hidden');
 
                     el.moviesGrid.innerHTML = list.map((m, idx) => {
-                        const posterUrl = m.poster_path ? (TMDB_IMG_W500 + m.poster_path) : '';
+                        const posterUrl = m.poster_path ? (TMDB_IMG_W342 + m.poster_path) : '';
                         const rating = m.vote_average > 0 ? m.vote_average.toFixed(1) : '—';
                         const year = m.release_date ? m.release_date.slice(0, 4) : '';
                         const genreNames = (m.genre_ids || []).map(id => state.genresMap[id]).filter(Boolean).slice(0, 2).join(' · ');
@@ -4191,7 +4419,7 @@
                             <article class="movie-card" tabindex="0" data-card-idx="${idx}" data-card-mode="spain">
                                 <div class="poster-frame">
                                     ${posterUrl
-                                        ? `<img class="poster-img" src="${escapeHtml(posterUrl)}" alt="${escapeHtml(m.title)}" loading="lazy">`
+                                        ? `<img class="poster-img" src="${escapeHtml(posterUrl)}" alt="${escapeHtml(m.title)}" loading="lazy" onerror="this.style.display='none'">`
                                         : `<div class="poster-fallback">
                                                 <div class="poster-fallback-top"></div>
                                                 <div class="poster-fallback-title">${escapeHtml(m.title)}</div>
@@ -4302,7 +4530,7 @@
                         el.cinemaActionRight.innerHTML = `
                             <button id="btn-reload-single-cinema" type="button" class="btn-ghost" ${busy ? 'disabled' : ''}>${busy ? 'Cargando...' : 'Actualizar sala'}</button>
                             <a href="${escapeHtml(selectedObj.webUrl)}" target="_blank" rel="noopener noreferrer" class="btn-text">Web oficial ↗</a>
-                            <a href="${escapeHtml(getGoogleShowtimesUrl(selectedObj.googleQuery))}" target="_blank" rel="noopener noreferrer" class="btn-text">Google ↗</a>
+                            <a href="${escapeHtml(getGoogleShowtimesUrl(selectedObj.googleQuery))}" target="_blank" rel="noopener noreferrer" class="btn-text">${GOOGLE_ICON_SVG}<span>Google ↗</span></a>
                         `;
                         const reloadBtn = document.getElementById('btn-reload-single-cinema');
                         if (reloadBtn) {
@@ -4346,7 +4574,7 @@
                             el.cinemaErrorSlot.innerHTML = `
                                 <div class="cinema-error-banner" style="flex-direction:column; align-items:stretch;">
                                     <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-                                        <span>Sin horarios publicados para <strong>${escapeHtml(selectedObj.name)}</strong> (${escapeHtml(dayObj.phrase)}). Si aún no desplegaste v4, copia el nuevo <code>worker.js</code> en <strong>Ajustes</strong>.</span>
+                                        <span>Sin horarios publicados para <strong>${escapeHtml(selectedObj.name)}</strong> (${escapeHtml(dayObj.phrase)}). Si aún no desplegaste v4.2, copia el nuevo <code>worker.js</code> en <strong>Ajustes</strong>.</span>
                                         <div style="display:flex; gap:10px; align-items:center;">
                                             <button id="btn-open-settings-diag" type="button" class="btn-ghost">Abrir Ajustes</button>
                                             <a href="${escapeHtml(selectedObj.webUrl)}" target="_blank" rel="noopener noreferrer" class="subtle-link">Web oficial ↗</a>
@@ -4438,7 +4666,7 @@
 
                 el.scheduleList.innerHTML = rows.map((row, idx) => {
                     const m = row.item.tmdb;
-                    const posterUrl = m && m.poster_path ? (TMDB_IMG_W500 + m.poster_path) : '';
+                    const posterUrl = m && m.poster_path ? (TMDB_IMG_W342 + m.poster_path) : '';
                     const rating = m && m.vote_average > 0 ? `★ ${m.vote_average.toFixed(1)}` : '';
                     const genre = m && Array.isArray(m.genre_ids)
                         ? m.genre_ids.map(id => state.genresMap[id]).filter(Boolean).slice(0, 2).join(' · ')
@@ -4468,7 +4696,7 @@
                         <article class="schedule-row" data-row-idx="${idx}">
                             <div class="schedule-thumb" data-open-detail="1">
                                 ${posterUrl
-                                    ? `<img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(row.item.title)}" loading="lazy">`
+                                    ? `<img src="${escapeHtml(posterUrl)}" alt="${escapeHtml(row.item.title)}" loading="lazy" onerror="this.style.display='none'">`
                                     : escapeHtml((row.item.title || 'C').slice(0, 2).toUpperCase())
                                 }
                             </div>
@@ -4587,7 +4815,7 @@
                     el.detailShowtimesContent.innerHTML = `
                         <p style="font-size:0.84rem; color:var(--text-secondary);">
                             No constan sesiones ${escapeHtml(dayObj.phrase)} en los cines cargados.
-                            <a href="${escapeHtml(getGoogleShowtimesUrl(item.title + ' cartelera Barcelona'))}" target="_blank" rel="noopener noreferrer" class="subtle-link">Buscar pases en Google ↗</a>
+                            <a href="${escapeHtml(getGoogleShowtimesUrl(item.title + ' cartelera Barcelona'))}" target="_blank" rel="noopener noreferrer" class="subtle-link" style="display:inline-flex; align-items:center; gap:5px;">${GOOGLE_ICON_SVG}<span>Buscar pases en Google ↗</span></a>
                         </p>
                     `;
                 }
@@ -4679,6 +4907,7 @@
                 state.workerUrl = normalizeWorkerUrl(el.inputWorkerUrl.value);
                 state.tmdbToken = (el.inputTmdbToken.value || '').trim();
                 state.autoLoadShowtimes = Boolean(el.toggleAutoload.checked);
+                state.workerSearchUnsupported = false;
 
                 safeSet('ce_worker_url', state.workerUrl);
                 safeSet('ce_tmdb_token', state.tmdbToken);
@@ -4694,6 +4923,7 @@
             async function restoreDefaultWorker() {
                 el.inputWorkerUrl.value = DEFAULT_WORKER_URL;
                 state.workerUrl = DEFAULT_WORKER_URL;
+                state.workerSearchUnsupported = false;
                 safeSet('ce_worker_url', DEFAULT_WORKER_URL);
                 await checkHealth();
                 await loadMovies(false);
@@ -4720,6 +4950,7 @@
                 state.lookupCache = {};
                 state.cinemaData = {};
                 state.cinemaErrors = {};
+                state.workerSearchUnsupported = false;
                 updateSyncIndicators();
                 renderAllViews();
                 loadMovies(true);
