@@ -1,0 +1,16 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Wrangler y secretos locales
+.wrangler/
+.dev.vars
+apps/worker/.dev.vars
+apps/worker/.wrangler/
+.env
+.env.local
+
+# Sistema y logs
+.DS_Store
+Thumbs.db
+*.log

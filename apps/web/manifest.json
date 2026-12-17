@@ -1,0 +1,27 @@
+{
+  "name": "Cartelera. · Cine y horarios en toda España",
+  "short_name": "Cartelera",
+  "description": "Guía editorial minimalista de cartelera, horarios (VOSE, IMAX, ATMOS, Català) y tráileres en 284 cines de toda España.",
+  "lang": "es-ES",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "categories": ["entertainment", "movies"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

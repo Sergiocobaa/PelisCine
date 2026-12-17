@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta name="description" content="Consulta en segundos qué películas ver hoy y esta semana en 284 cines de toda España. Compara horarios (VOSE, ATMOS, IMAX, Català) y tráileres sin anuncios.">
+
+    <!-- PWA iOS / Android -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Cartelera">
+
+    <!-- OpenGraph / Twitter Cards (vistas previas limpias en WhatsApp y redes) -->
+    <link rel="canonical" href="https://peliscine.es/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:url" content="https://peliscine.es/">
+    <meta property="og:site_name" content="Cartelera.">
+    <meta property="og:title" content="Cartelera. · Cine y horarios en toda España">
+    <meta property="og:description" content="Compara en segundos sesiones en VOSE, ATMOS, IMAX y Català en 284 cines de toda España. Sin anuncios ni cuentas.">
+    <meta property="og:image" content="https://peliscine.es/icons/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cartelera. · Cine y horarios en toda España">
+    <meta name="twitter:description" content="Cartelera diaria, mapa de cines cercanos, sesiones por formato y tráileres en toda España.">
+    <meta name="twitter:image" content="https://peliscine.es/icons/icon-512.png">
+
+    <title>Cartelera. · Cine y horarios en toda España</title>
+
+    <!-- Iconos y Manifest PWA reales -->
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="shortcut icon" type="image/svg+xml" href="/icons/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+
+    <!-- Tipografía editorial cinematográfica: Newsreader + IBM Plex Sans + IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <!-- CABECERA EDITORIAL -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <a href="/" class="brand-wordmark" aria-label="Cartelera">Cartelera<em>.</em></a>
+                <span id="header-date" class="brand-date"></span>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Secciones principales">
+                <button id="tab-movies" type="button" class="seg-btn active">En cines</button>
+                <button id="tab-cinemas" type="button" class="seg-btn">Mis cines</button>
+            </nav>
+
+            <div class="header-actions">
+                <div id="header-sync-chip" class="sync-chip hidden" aria-live="polite">
+                    <span class="mini-spinner"></span>
+                    <span id="header-sync-text">Sincronizando...</span>
+                </div>
+
+                <button id="btn-install-header" type="button" class="install-pill-btn hidden" title="Instalar como Web App">
+                    <span>Instalar</span>
+                </button>
+
+                <button id="btn-refresh" type="button" class="icon-btn" title="Recargar datos" aria-label="Recargar datos">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                        <polyline points="21 3 21 9 15 9"/>
+                    </svg>
+                </button>
+
+                <button id="btn-picker-desktop" type="button" class="picker-header-btn" title="Elegir mis cines favoritos">
+                    <span>Elegir cines</span>
+                    <span id="header-cinema-count" class="picker-header-count">4</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA SUTIL DE AVISO -->
+    <div id="subtle-bar" class="subtle-bar hidden">
+        <div class="container subtle-bar-inner">
+            <span id="subtle-bar-text"></span>
+            <button id="subtle-bar-action" type="button" class="subtle-link">Elegir cines →</button>
+        </div>
+    </div>
+
+    <!-- BARRA SELECTORA DE 7 DÍAS -->
+    <div id="date-bar" class="date-bar">
+        <div class="container">
+            <div id="date-strip" class="date-strip" role="tablist" aria-label="Seleccionar día"></div>
+        </div>
+    </div>
+
+    <!-- VISTA 1: EN CINES -->
+    <main id="view-movies" class="container main-content">
+        <div class="mode-bar">
+            <div class="mode-toggle" role="tablist" aria-label="Modo de cartelera">
+                <button id="mode-my-cinemas" type="button" class="mode-btn active" role="tab" aria-selected="true">
+                    <span>En mis cines</span>
+                    <span id="mode-count-my" class="mode-count">0</span>
+                </button>
+                <button id="mode-spain" type="button" class="mode-btn" role="tab" aria-selected="false">
+                    <span>Estrenos España</span>
+                    <span id="mode-count-spain" class="mode-count">0</span>
+                </button>
+            </div>
+            <div id="movies-progress-line" class="progress-inline hidden"></div>
+        </div>
+
+        <div id="movies-cinema-strip" class="cinema-strip" role="tablist" aria-label="Filtrar por cine"></div>
+
+        <div class="filter-row-top">
+            <div class="search-wrap">
+                <input id="movies-search" type="search" class="minimal-input" placeholder="Buscar película...">
+            </div>
+            <div class="filter-controls-right">
+                <button id="btn-vose-only" type="button" class="pill-toggle">VOSE</button>
+                <button id="btn-rating-7" type="button" class="pill-toggle">★ 7+</button>
+                <select id="movies-sort" class="minimal-select" aria-label="Ordenar películas">
+                    <option value="showtimes">Más pases</option>
+                    <option value="rating">Mejor nota</option>
+                    <option value="title">Título A–Z</option>
+                    <option value="popularity">Populares</option>
+                    <option value="date">Recientes</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filtros de franja horaria + ocultar pases pasados -->
+        <div id="movies-time-strip" class="time-strip" role="group" aria-label="Filtrar por franja horaria">
+            <button type="button" class="pill-toggle active" data-timeslot="all">Todas las horas</button>
+            <button type="button" class="pill-toggle" data-timeslot="afternoon">Tarde 16–19h</button>
+            <button type="button" class="pill-toggle" data-timeslot="night">Noche 20h+</button>
+            <button id="btn-hide-past-movies" type="button" class="pill-toggle">Ocultar pasados</button>
+        </div>
+
+        <div id="genre-strip" class="genre-strip" role="tablist" aria-label="Filtrar por género"></div>
+
+        <div id="movies-skeleton" class="movies-grid hidden"></div>
+        <div id="movies-grid" class="movies-grid"></div>
+
+        <div id="movies-empty" class="empty-state hidden">
+            <h3 id="movies-empty-title">Sin resultados</h3>
+            <p id="movies-empty-text">No hay películas que coincidan con los filtros actuales.</p>
+            <div id="movies-empty-actions" class="empty-actions">
+                <button id="btn-reset-filters" type="button" class="btn-ghost">Ver todas</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- VISTA 2: MIS CINES (HORARIOS) -->
+    <main id="view-cinemas" class="container main-content hidden">
+        <div class="cinemas-status-bar">
+            <div id="cinemas-status-left" class="cinemas-status-left">
+                <span>Preparando tus cines...</span>
+            </div>
+            <div class="cinemas-status-actions">
+                <button id="btn-open-picker-inline" type="button" class="btn-ghost">Cambiar cines</button>
+            </div>
+        </div>
+
+        <div id="cinema-strip" class="cinema-strip" role="tablist" aria-label="Seleccionar cine"></div>
+
+        <div class="cinema-action-bar">
+            <div class="cinema-action-left">
+                <input id="cinemas-search" type="search" class="minimal-input cinemas-search-input" placeholder="Filtrar película...">
+                <div class="format-seg" role="group" aria-label="Filtrar formato">
+                    <button type="button" class="format-seg-btn active" data-format="all">Todos</button>
+                    <button type="button" class="format-seg-btn" data-format="vose">VOSE</button>
+                    <button type="button" class="format-seg-btn" data-format="special">Especiales</button>
+                </div>
+            </div>
+            <div id="cinema-action-right" class="cinema-action-right"></div>
+        </div>
+
+        <!-- Franja horaria + ocultar pases pasados en vista Mis cines -->
+        <div id="cinemas-time-strip" class="time-strip" role="group" aria-label="Filtrar horarios por franja">
+            <button type="button" class="pill-toggle active" data-timeslot="all">Todas las horas</button>
+            <button type="button" class="pill-toggle" data-timeslot="afternoon">Tarde 16–19h</button>
+            <button type="button" class="pill-toggle" data-timeslot="night">Noche 20h+</button>
+            <button id="btn-hide-past-cinemas" type="button" class="pill-toggle">Ocultar pasados</button>
+        </div>
+
+        <div id="cinema-quick-links" class="quick-links-strip"></div>
+        <div id="cinema-error-slot"></div>
+        <div id="schedule-list" class="schedule-list"></div>
+    </main>
+
+    <!-- PIE DE PÁGINA CON ATRIBUCIÓN OBLIGATORIA DE TMDB -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-tmdb">
+                <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database (TMDB)">
+                    <img src="/icons/tmdb-logo.svg" alt="TMDB" class="footer-tmdb-logo" width="92" height="16">
+                </a>
+                <p class="footer-tmdb-text">
+                    Este producto utiliza la API de TMDB pero no está avalado ni certificado por TMDB.
+                </p>
+            </div>
+            <div class="footer-meta">
+                <span>Toda España · 284 salas</span>
+                <span>·</span>
+                <span>Sin cuentas ni anuncios</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NAVEGACIÓN INFERIOR NATIVA EN MÓVIL (<= 720px) -->
+    <nav class="mobile-tabbar" aria-label="Navegación móvil">
+        <button id="mob-tab-movies" type="button" class="mobile-tab active">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="18" rx="2"/>
+                <line x1="7" y1="3" x2="7" y2="21"/>
+                <line x1="17" y1="3" x2="17" y2="21"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+            </svg>
+            <span>En cines</span>
+        </button>
+        <button id="mob-tab-cinemas" type="button" class="mobile-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <polyline points="12 7 12 12 15 15"/>
+            </svg>
+            <span>Mis cines</span>
+        </button>
+        <button id="mob-tab-picker" type="button" class="mobile-tab">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Cines</span>
+        </button>
+    </nav>
+
+    <!-- MODAL: FICHA EDITORIAL DE PELÍCULA, TRÁILER & COMPARTIR -->
+    <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <div class="modal-sheet detail-sheet">
+            <div class="detail-hero">
+                <img id="detail-backdrop" class="detail-backdrop" src="" alt="" style="display:none;">
+                <button id="btn-close-detail" type="button" class="detail-close-float" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="detail-body">
+                <div class="detail-header-row">
+                    <img id="detail-poster" class="detail-poster" src="" alt="" style="display:none;">
+                    <div class="detail-title-col">
+                        <h2 id="detail-title" class="detail-title"></h2>
+                        <div id="detail-meta-line" class="detail-meta-line"></div>
+                    </div>
+                </div>
+
+                <p id="detail-synopsis" class="detail-synopsis"></p>
+
+                <div class="detail-actions">
+                    <button id="btn-detail-trailer" type="button" class="btn-primary">▶ Ver tráiler</button>
+                    <button id="btn-share-whatsapp" type="button" class="btn-whatsapp">Compartir por WhatsApp</button>
+                </div>
+
+                <div class="detail-external-links">
+                    <a id="link-detail-letterboxd" href="#" target="_blank" rel="noopener noreferrer" class="btn-text">Letterboxd ↗</a>
+                    <a id="link-detail-filmaffinity" href="#" target="_blank" rel="noopener noreferrer" class="btn-text">FilmAffinity ↗</a>
+                    <a id="link-detail-yt" href="#" target="_blank" rel="noopener noreferrer" class="btn-text">YouTube ↗</a>
+                </div>
+
+                <div id="detail-trailer-box" class="trailer-embed-box hidden"></div>
+
+                <div class="detail-showtimes-section">
+                    <div class="detail-section-header">
+                        <span id="detail-showtimes-label" class="detail-section-label">Sesiones hoy en tus cines</span>
+                        <span class="detail-share-hint">Pulsa una hora para proponer ese pase por WhatsApp</span>
+                    </div>
+                    <div id="detail-showtimes-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PÚBLICO: SELECTOR DE CINES FAVORITOS CON MAPA Y PREFERENCIAS (SIN CUENTAS) -->
+    <div id="cinema-picker-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+        <div class="modal-sheet picker-sheet">
+            <div class="modal-top">
+                <div class="modal-top-title">
+                    <h3 id="picker-title">Elige tus cines</h3>
+                    <span id="picker-counter" class="picker-counter">0/6</span>
+                </div>
+                <button id="btn-close-picker" type="button" class="modal-close-btn" aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="picker-body">
+                <p id="picker-intro" class="picker-intro">
+                    Elige entre <strong>1 y 6 cines</strong> tocando en el mapa o en la lista. Tu selección se guarda solo en este dispositivo, sin cuentas ni registros.
+                </p>
+
+                <div class="picker-search-row">
+                    <input id="picker-search" type="search" class="minimal-input" placeholder="Buscar por cine, ciudad o provincia...">
+                    <button id="btn-geo-cinemas" type="button" class="btn-primary picker-geo-btn">Usar mi ubicación</button>
+                </div>
+
+                <div id="picker-geo-status" class="picker-geo-status hidden"></div>
+
+                <!-- Mapa oscuro editorial interactivo -->
+                <div id="picker-map-wrap" class="picker-map-wrap">
+                    <div id="picker-map" class="picker-map-box" aria-label="Mapa interactivo de cines de toda España"></div>
+                    <div class="picker-map-legend">
+                        <span><i class="legend-dot"></i> Disponible</span>
+                        <span><i class="legend-dot selected"></i> Seleccionado</span>
+                        <span><i class="legend-dot user"></i> Tu ubicación</span>
+                    </div>
+                </div>
+
+                <div id="picker-selected-chips" class="picker-selected-chips hidden" aria-label="Cines seleccionados"></div>
+                <div id="picker-zones" class="picker-zones" role="tablist" aria-label="Filtrar por zona"></div>
+                <div id="picker-list" class="picker-list"></div>
+
+                <div id="picker-prefs-section" class="settings-section">
+                    <span class="settings-section-title">Preferencias</span>
+                    <label class="toggle-row" for="toggle-hide-past-pref">
+                        <span class="toggle-row-text">
+                            <span class="toggle-row-title">Ocultar pases ya empezados hoy</span>
+                            <span class="toggle-row-sub">Muestra solo las sesiones a las que todavía llegas a tiempo.</span>
+                        </span>
+                        <input id="toggle-hide-past-pref" type="checkbox" class="toggle-checkbox">
+                    </label>
+                </div>
+
+                <div id="picker-pwa-section" class="settings-section">
+                    <span class="settings-section-title">Instalar como Web App</span>
+                    <div id="pwa-install-card" class="pwa-card"></div>
+                </div>
+
+                <div class="settings-footer">
+                    <button id="btn-clear-cache" type="button" class="btn-text">Limpiar caché local</button>
+                    <button id="btn-save-picker" type="button" class="btn-primary">Ver cartelera</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

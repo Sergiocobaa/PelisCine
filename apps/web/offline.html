@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Sin conexión · Cartelera.</title>
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+  <style>
+    :root {
+      --bg: #0a0a0b;
+      --surface: #121214;
+      --border: #232327;
+      --text: #f2efe9;
+      --muted: #9a968e;
+      --accent: #d9a14a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .brand em { color: var(--accent); font-style: italic; }
+    p { font-size: 0.9rem; line-height: 1.55; color: var(--muted); }
+    button {
+      margin-top: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">Cartelera<em>.</em></div>
+    <p>Parece que no tienes conexión en este momento. Cuando recuperes cobertura podrás consultar los horarios actualizados de tus cines.</p>
+    <button type="button" onclick="window.location.reload()">Reintentar</button>
+  </main>
+</body>
+</html>

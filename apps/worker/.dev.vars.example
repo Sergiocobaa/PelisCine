@@ -1,0 +1,10 @@
+# Copia este archivo a apps/worker/.dev.vars para desarrollo local con `wrangler dev`.
+# NUNCA subas secretos reales al repositorio Git.
+# En producción usa:
+#   wrangler secret put TMDB_TOKEN --config apps/worker/wrangler.jsonc
+#   wrangler secret put SERPAPI_KEY --config apps/worker/wrangler.jsonc
+#   wrangler secret put ADMIN_REFRESH_TOKEN --config apps/worker/wrangler.jsonc
+
+TMDB_TOKEN=your_tmdb_read_access_token_v4_here
+SERPAPI_KEY=
+ADMIN_REFRESH_TOKEN=change_me_to_a_long_random_secret

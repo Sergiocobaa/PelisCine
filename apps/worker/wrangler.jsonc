@@ -1,0 +1,45 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "pelis",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Observabilidad habilitada en producción (logs JSON + trazas)
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  },
+
+  // Variables públicas no secretas (preparado para Pages + dominio peliscine.es).
+  "vars": {
+    "ALLOWED_ORIGINS": "https://peliscine.es,https://www.peliscine.es,https://cartelera-express.pages.dev,https://*.cartelera-express.pages.dev,http://localhost:8788,http://127.0.0.1:8788"
+  },
+
+  // Binding de Cloudflare KV para caché de cartelera, horarios (7 días/sala) y búsquedas TMDB.
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "f08284655c564418a8efa624354e41ad"
+    }
+  ],
+
+  // Cron Triggers en UTC divididos en 2 tandas separadas por 5 minutos para no superar nunca
+  // el límite de 50 fetch() de Cloudflare Workers Free (máx. <= 40 subpeticiones por ejecución):
+  // - Tanda 1 (:00): TMDB + primera mitad de cines (12 salas, 1 fetch/sala -> los 7 días en KV)
+  // - Tanda 2 (:05): segunda mitad de cines (12 salas, 1 fetch/sala -> los 7 días en KV)
+  // Cubre 07:00 y 13:00 en Europe/Madrid todo el año (CET=UTC+1 y CEST=UTC+2).
+  "triggers": {
+    "crons": [
+      "0 5,6,11,12 * * *",
+      "5 5,6,11,12 * * *"
+    ]
+  }
+}

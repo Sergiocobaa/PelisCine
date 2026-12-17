@@ -1,0 +1,20 @@
+{
+  "name": "cartelera-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cartelera Express · Guía editorial minimalista de cine y horarios en Barcelona y provincia",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:cinemas": "node scripts/check-cinemas.mjs",
+    "build:catalog": "node scripts/build-spain-catalog.mjs",
+    "dev:worker": "wrangler dev --config apps/worker/wrangler.jsonc",
+    "dev:web": "wrangler pages dev apps/web --port 8788",
+    "deploy:worker": "wrangler deploy --config apps/worker/wrangler.jsonc",
+    "deploy:web": "wrangler pages deploy apps/web --project-name cartelera-express --branch main",
+    "types": "wrangler types --config apps/worker/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
