@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0a0a0b">
-    <meta name="description" content="Consulta en segundos qué películas ver hoy y esta semana en 284 cines de toda España. Compara horarios (VOSE, ATMOS, IMAX, Català) y tráileres sin anuncios.">
+    <meta name="description" content="Consulta la cartelera de cine y horarios de hoy y esta semana en toda España sin anuncios. Compara sesiones VOSE, IMAX, ATMOS y Català y tráileres.">
 
     <!-- PWA iOS / Android -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,21 +12,59 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Cartelera">
 
-    <!-- OpenGraph / Twitter Cards (vistas previas limpias en WhatsApp y redes) -->
+    <!-- SEO & OpenGraph / Twitter Cards (vistas previas limpias en WhatsApp y redes) -->
     <link rel="canonical" href="https://peliscine.es/">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
     <meta property="og:url" content="https://peliscine.es/">
     <meta property="og:site_name" content="Cartelera.">
-    <meta property="og:title" content="Cartelera. · Cine y horarios en toda España">
-    <meta property="og:description" content="Compara en segundos sesiones en VOSE, ATMOS, IMAX y Català en 284 cines de toda España. Sin anuncios ni cuentas.">
-    <meta property="og:image" content="https://peliscine.es/icons/icon-512.png">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Cartelera. · Cine y horarios en toda España">
-    <meta name="twitter:description" content="Cartelera diaria, mapa de cines cercanos, sesiones por formato y tráileres en toda España.">
-    <meta name="twitter:image" content="https://peliscine.es/icons/icon-512.png">
+    <meta property="og:title" content="Cartelera. · Cine y horarios en toda España sin anuncios">
+    <meta property="og:description" content="Consulta en segundos la cartelera y horarios de cine hoy y esta semana en toda España. Compara pases VOSE, IMAX, ATMOS y Català sin anuncios ni cuentas.">
+    <meta property="og:image" content="https://peliscine.es/icons/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Cartelera. · Cartelera y horarios de cine en toda España · Sin anuncios">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cartelera. · Cine y horarios en toda España sin anuncios">
+    <meta name="twitter:description" content="Cartelera diaria y horarios de cine en toda España (VOSE, IMAX, ATMOS, Català) y tráileres, sin anuncios ni cuentas.">
+    <meta name="twitter:image" content="https://peliscine.es/icons/og-image.png">
+    <meta name="twitter:image:alt" content="Cartelera. · Cartelera y horarios de cine en toda España · Sin anuncios">
 
-    <title>Cartelera. · Cine y horarios en toda España</title>
+    <title>Cartelera. · Cine y horarios en toda España sin anuncios</title>
+
+    <!-- Datos estructurados JSON-LD (WebApplication) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Cartelera.",
+      "alternateName": "Cartelera Express",
+      "url": "https://peliscine.es/",
+      "image": "https://peliscine.es/icons/og-image.png",
+      "description": "Guía editorial minimalista para consultar en segundos la cartelera de cine, horarios de sesiones (VOSE, IMAX, ATMOS, Català) y tráileres en toda España, sin anuncios ni cuentas.",
+      "applicationCategory": "EntertainmentApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requiere JavaScript. Compatible con navegadores web modernos.",
+      "inLanguage": "es-ES",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "España"
+      },
+      "featureList": [
+        "Cartelera y horarios de 7 días en toda España",
+        "Comparativa de sesiones en VOSE, IMAX, ATMOS y Català",
+        "Tráileres y fichas de películas",
+        "Sin anuncios ni registro de cuenta"
+      ]
+    }
+    </script>
 
     <!-- Iconos y Manifest PWA reales -->
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">

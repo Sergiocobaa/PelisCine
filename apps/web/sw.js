@@ -6,9 +6,14 @@
  * - Navegación sin conexión: devuelve index.html cacheado o /offline.html.
  */
 
-const CACHE_VERSION = "cartelera-v5";
+const CACHE_VERSION = "cartelera-v6";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const API_CACHE = `${CACHE_VERSION}-api`;
+
+const BYPASS_PATHS = new Set([
+  "/robots.txt",
+  "/sitemap.xml"
+]);
 
 const APP_SHELL_ASSETS = [
   "/",
@@ -78,6 +83,11 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Nunca interceptar archivos de rastreo/SEO (robots.txt, sitemap.xml)
+  if (url.origin === self.location.origin && BYPASS_PATHS.has(url.pathname)) {
+    return;
+  }
+
   // Peticiones a la API del Worker: stale-while-revalidate validando respuestas no vacías
   if (url.pathname.startsWith("/api/")) {
     event.respondWith(
@@ -111,7 +121,8 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          if (res && res.ok) {
+          const contentType = res.headers.get("content-type") || "";
+          if (res && res.ok && contentType.includes("text/html")) {
             const copy = res.clone();
             caches.open(STATIC_CACHE).then((c) => c.put("/index.html", copy));
           }
